@@ -119,7 +119,7 @@ python backend/training/train_model.py                      # standard profile (
 python backend/training/train_model.py --profile quick      # faster experiment run
 python backend/training/data_audit.py                       # regenerate data/data_audit_results.json
 python backend/training/fairness_audit.py                   # regenerate fairness report & docs
-python scripts/update_readme.py                             # sync generated README blocks
+python scripts/update_readme.py                             # sync the generated model summary
 ```
 
 ## 8. Guest privacy and recovery

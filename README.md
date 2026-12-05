@@ -24,7 +24,7 @@ The assistant combines curated career guides with hybrid retrieval. It supports 
 
 ## Placement simulator
 
-The simulator uses two prebuilt models. The full model includes an exam score, while the early model is selected when that score is omitted. The underlying dataset appears synthetic and its origin and label definition have not been verified. Results are demonstrations of model behaviour and are not validated predictions for real students. The early model has not been validated for use before exams. Model explanations describe sensitivity, not causal effects. See the [dataset card](docs/reports/DATASET_CARD.md) and [model evaluation](docs/reports/MODEL_EVALUATION.md).
+The simulator uses two prebuilt models. The full model includes an exam score, while the early model is selected when that score is omitted. The underlying dataset appears synthetic and its origin and label definition have not been verified. Results are demonstrations of model behaviour and are not validated predictions for real students. The early model has not been validated for use before exams. Model explanations describe sensitivity, not causal effects. See the [dataset card](docs/reports/DATASET_CARD.md) and [model evaluation](docs/reports/MODEL_EVALUATION.md) and [generated model summary](docs/reports/GENERATED_MODEL_SUMMARY.md).
 
 ## Tech stack
 

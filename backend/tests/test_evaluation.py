@@ -251,9 +251,9 @@ def test_generated_documents_match_the_saved_report(saved):
     assert (REPO_ROOT / "docs" / "reports" / "THRESHOLD_ANALYSIS.md").read_text(encoding="utf-8") == render_threshold_analysis(report)
 
 
-def test_readme_quotes_the_numbers_in_the_saved_report(saved):
+def test_generated_summary_quotes_the_numbers_in_the_saved_report(saved):
     _, report = saved
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (REPO_ROOT / "docs" / "reports" / "GENERATED_MODEL_SUMMARY.md").read_text(encoding="utf-8")
     for variant, rep in report["variants"].items():
         d = rep["test"]["deployed"]
         assert f"{d['accuracy']['estimate'] * 100:.1f}%" in readme, variant

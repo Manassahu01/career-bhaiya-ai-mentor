@@ -59,7 +59,7 @@ Do this after an intentional environment change, a data change or a code change 
 python -m pip install -r backend/requirements-dev.txt -c backend/constraints.txt     # the pinned environment
 python backend/training/train_model.py                  # standard profile, about 5-8 minutes on one core
 PYTHONPATH=backend python -m app.ml.artifacts          # validate what was written
-python scripts/update_readme.py        # refresh the README's generated numbers and API examples from the new reports
+python scripts/update_readme.py        # refresh the generated model summary from the new reports
 python -m pytest -q                    # tests compare documents, reports, README and metadata with each other
 ```
 
@@ -168,7 +168,7 @@ Run on Linux x86_64, Python 3.12.3, in a virtual environment created from `requi
 | `python -m pytest -q` | 235 passed, 1 skipped (the Docker build test: no Docker available) |
 | `ruff check .` (Python 3.11 syntax target) | clean |
 | `npm ci --prefix tests/frontend && npm test --prefix tests/frontend` | 12 of 12 passed (the real page in jsdom, replaying recorded API responses) |
-| `python scripts/update_readme.py --check` | README numbers and API examples are current |
+| `python scripts/update_readme.py --check` | generated model summary is current |
 | Notebook executed top to bottom in a separate environment installed from `requirements-notebook.txt -c constraints.txt` | no errors, all code cells executed |
 | Service from a **read-only copy as an unprivileged user (uid 65534)**, strict start-up, 2 workers | smoke test passed; the Dockerfile's `HEALTHCHECK` command exited 0; `/`, `/docs`, `/live`, `/ready`, `/health`, `/model-info` all 200; nothing written; no student id or input value in the server log |
 | Artifacts missing, strict start-up | process exits with status 1 and the `artifacts_missing` diagnostic |

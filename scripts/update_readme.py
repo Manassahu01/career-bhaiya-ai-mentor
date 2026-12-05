@@ -1,7 +1,7 @@
 """Keep the README's numbers and API examples tied to the saved reports and the running code.
 
-    python scripts/update_readme.py            # rewrite the generated blocks in README.md
-    python scripts/update_readme.py --check    # exit 1 if README.md is out of date (used by the tests)
+    python scripts/update_readme.py            # rewrite the generated blocks in docs/reports/GENERATED_MODEL_SUMMARY.md
+    python scripts/update_readme.py --check    # exit 1 if docs/reports/GENERATED_MODEL_SUMMARY.md is out of date (used by the tests)
 
 Only text between  <!-- BEGIN:name -->  and  <!-- END:name -->  is generated; everything else is hand-written.
 Sources: models/evaluation_report.json, models/fairness_report.json, models/metadata.json and the real API
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BACKEND_DIR = ROOT / "backend"
 sys.path.insert(0, str(BACKEND_DIR))
 
-README = ROOT / "README.md"
+README = ROOT / "docs" / "reports" / "GENERATED_MODEL_SUMMARY.md"
 STUDENT = {"branch": "CSE", "study_hours": 5.5, "attendance": 85, "sleep_hours": 7, "internet_usage": 3,
            "assignments_completed": 8, "previous_score": 78, "extracurricular": "Yes", "exam_score": 82}
 NOTICE_STUDENT = {**STUDENT, "branch": "Law", "study_hours": 12, "sleep_hours": 12, "internet_usage": 12}
@@ -153,8 +153,8 @@ def render(text: str) -> str:
     for name, build in BLOCKS.items():
         pattern = re.compile(rf"(<!-- BEGIN:{name} -->)(.*?)(<!-- END:{name} -->)", re.S)
         if not pattern.search(text):
-            raise SystemExit(f"README.md has no generated block named '{name}'")
-        content = build(ev, fr, meta)   # built once, outside the substitution callback
+            raise SystemExit(f"docs/reports/GENERATED_MODEL_SUMMARY.md has no generated block named '{name}'")
+        content = build(ev, fr, meta).replace("](docs/reports/", "](")   # paths are relative to the report
         text = pattern.sub(lambda m, content=content: f"{m.group(1)}\n{content}\n{m.group(3)}", text)
     return text
 
@@ -167,12 +167,12 @@ def main():
     updated = render(current)
     if args.check:
         if updated != current:
-            print("README.md is out of date: run `python scripts/update_readme.py`", file=sys.stderr)
+            print("docs/reports/GENERATED_MODEL_SUMMARY.md is out of date: run `python scripts/update_readme.py`", file=sys.stderr)
             raise SystemExit(1)
-        print("README.md is up to date")
+        print("docs/reports/GENERATED_MODEL_SUMMARY.md is up to date")
         return
     README.write_text(updated, encoding="utf-8")
-    print("README.md generated blocks updated")
+    print("docs/reports/GENERATED_MODEL_SUMMARY.md generated blocks updated")
 
 
 if __name__ == "__main__":
