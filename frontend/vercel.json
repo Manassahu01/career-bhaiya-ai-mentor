@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://career-bhaiya-ai-mentor.onrender.com/api/:path*" },
+    { "source": "/predict", "destination": "https://career-bhaiya-ai-mentor.onrender.com/predict" },
+    { "source": "/health", "destination": "https://career-bhaiya-ai-mentor.onrender.com/health" },
+    { "source": "/model-info", "destination": "https://career-bhaiya-ai-mentor.onrender.com/model-info" },
+    { "source": "/live", "destination": "https://career-bhaiya-ai-mentor.onrender.com/live" },
+    { "source": "/ready/:path*", "destination": "https://career-bhaiya-ai-mentor.onrender.com/ready/:path*" },
+    { "source": "/docs", "destination": "https://career-bhaiya-ai-mentor.onrender.com/docs" },
+    { "source": "/openapi.json", "destination": "https://career-bhaiya-ai-mentor.onrender.com/openapi.json" }
+  ],
+  "headers": [
+    { "source": "/api/:path*", "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "0" }] }
+  ]
+}
