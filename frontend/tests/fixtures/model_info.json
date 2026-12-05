@@ -1,0 +1,226 @@
+{
+  "artifact": {
+    "runtime": {
+      "implementation": "CPython",
+      "libraries": {
+        "joblib": "1.5.3",
+        "numpy": "2.4.4",
+        "pandas": "3.0.2",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.17.1"
+      },
+      "python": "3.12.3"
+    },
+    "schema_version": 1,
+    "training": {
+      "command": "python train_model.py",
+      "profile": "standard",
+      "seed": 42
+    }
+  },
+  "data_disclosure": "Demo project on a dataset that appears to be synthetic. Its origin, licence and label definition are unverified, so results do not describe real students or real placement outcomes.",
+  "evaluation_profile": "standard",
+  "n_students": 9950,
+  "trained_at": "2026-10-28T19:44:35+00:00",
+  "variants": {
+    "early": {
+      "calibration": "none",
+      "compared": [
+        {
+          "cv_roc_auc": 0.9071693078,
+          "model": "Logistic Regression",
+          "test_accuracy": 0.824120603
+        },
+        {
+          "cv_roc_auc": 0.9041679892,
+          "model": "Gradient Boosting",
+          "test_accuracy": 0.816080402
+        },
+        {
+          "cv_roc_auc": 0.9004151566,
+          "model": "Random Forest",
+          "test_accuracy": 0.8135678392
+        },
+        {
+          "cv_roc_auc": 0.8775952026,
+          "model": "Decision Tree",
+          "test_accuracy": 0.8025125628
+        }
+      ],
+      "decision_threshold": 0.5,
+      "metrics": {
+        "accuracy": 0.8241206030150754,
+        "average_precision": 0.912268527524825,
+        "balanced_accuracy": 0.8241637517446578,
+        "brier": 0.11971948249600033,
+        "brier_prevalence_baseline": 0.24985456490997707,
+        "brier_skill_score": 0.5208433252394832,
+        "cv_log_loss": 0.38272392101930836,
+        "cv_roc_auc": 0.9071693077828048,
+        "ece": 0.012584194872151922,
+        "evaluated_on": "held-out test rows of a synthetic demo dataset",
+        "f1": 0.8208802456499489,
+        "log_loss": 0.36814014077433566,
+        "precision": 0.8158697863682605,
+        "recall": 0.8259526261585994,
+        "roc_auc": 0.9139622153339889,
+        "specificity": 0.8223748773307163,
+        "threshold": 0.5,
+        "train_accuracy": 0.8183417085427136
+      },
+      "metrics_ci95": {
+        "accuracy": [
+          0.8065326633165829,
+          0.8396984924623115
+        ],
+        "average_precision": [
+          0.8982012112997755,
+          0.9254198792892195
+        ],
+        "balanced_accuracy": [
+          0.8065292517446421,
+          0.8398980232349805
+        ],
+        "brier": [
+          0.11155534175995035,
+          0.12836406074790332
+        ],
+        "f1": [
+          0.8014703961521912,
+          0.8386462290944756
+        ],
+        "log_loss": [
+          0.34728387710022046,
+          0.3904097553910703
+        ],
+        "precision": [
+          0.7917980263690042,
+          0.8400432268239967
+        ],
+        "recall": [
+          0.8019826939954656,
+          0.8491524444142245
+        ],
+        "roc_auc": [
+          0.9018612346398363,
+          0.924900648389999
+        ],
+        "specificity": [
+          0.799208128875195,
+          0.8457068883384146
+        ]
+      },
+      "reference_student": {
+        "assignments_completed": 13.0,
+        "attendance": 75.6,
+        "branch": "CSE",
+        "extracurricular": 0,
+        "internet_usage": 4.5,
+        "previous_score": 61.9,
+        "sleep_hours": 6.8,
+        "study_hours": 3.4
+      },
+      "selected_model": "Logistic Regression"
+    },
+    "full": {
+      "calibration": "none",
+      "compared": [
+        {
+          "cv_roc_auc": 0.9158501709,
+          "model": "Logistic Regression",
+          "test_accuracy": 0.8336683417
+        },
+        {
+          "cv_roc_auc": 0.9139597792,
+          "model": "Gradient Boosting",
+          "test_accuracy": 0.8271356784
+        },
+        {
+          "cv_roc_auc": 0.9093693694,
+          "model": "Random Forest",
+          "test_accuracy": 0.8231155779
+        },
+        {
+          "cv_roc_auc": 0.8946752888,
+          "model": "Decision Tree",
+          "test_accuracy": 0.824120603
+        }
+      ],
+      "decision_threshold": 0.5,
+      "metrics": {
+        "accuracy": 0.8336683417085428,
+        "average_precision": 0.9226101674666198,
+        "balanced_accuracy": 0.8336564087689209,
+        "brier": 0.11212785375504004,
+        "brier_prevalence_baseline": 0.24985456490997707,
+        "brier_skill_score": 0.551227515913348,
+        "cv_log_loss": 0.36540474891000685,
+        "cv_roc_auc": 0.9158501709421953,
+        "ece": 0.017164046244363986,
+        "evaluated_on": "held-out test rows of a synthetic demo dataset",
+        "f1": 0.8301693175987686,
+        "log_loss": 0.3471566457463173,
+        "precision": 0.8271983640081799,
+        "recall": 0.8331616889804325,
+        "roc_auc": 0.9243205056551677,
+        "specificity": 0.8341511285574092,
+        "threshold": 0.5,
+        "train_accuracy": 0.8311557788944723
+      },
+      "metrics_ci95": {
+        "accuracy": [
+          0.8175879396984924,
+          0.8492462311557789
+        ],
+        "average_precision": [
+          0.9095805919108875,
+          0.9349480175048811
+        ],
+        "balanced_accuracy": [
+          0.8176615145245384,
+          0.84924816695953
+        ],
+        "brier": [
+          0.10409066637922917,
+          0.12040559632683447
+        ],
+        "f1": [
+          0.812068883166094,
+          0.8476148740780728
+        ],
+        "log_loss": [
+          0.3256469244441931,
+          0.36877109583250933
+        ],
+        "precision": [
+          0.8035658248655111,
+          0.8514722405114372
+        ],
+        "recall": [
+          0.8101252540279198,
+          0.8555445348705776
+        ],
+        "roc_auc": [
+          0.913330445551977,
+          0.9348598433705269
+        ],
+        "specificity": [
+          0.8120734797843316,
+          0.8571428571428571
+        ]
+      },
+      "reference_student": {
+        "assignments_completed": 13.0,
+        "attendance": 75.6,
+        "branch": "CSE",
+        "exam_score": 60.3,
+        "extracurricular": 0,
+        "internet_usage": 4.5,
+        "previous_score": 61.9,
+        "sleep_hours": 6.8,
+        "study_hours": 3.4
+      },
+      "selected_model": "Logistic Regression"
+    }
+  }
+}

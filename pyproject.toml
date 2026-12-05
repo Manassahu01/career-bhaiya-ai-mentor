@@ -1,0 +1,19 @@
+# Project and tool configuration. Dependencies live in backend/requirements*.txt and backend/constraints.txt.
+[project]
+name = "student-placement-prediction"
+version = "2.2.0"
+description = "Career Bhaiya: AI Student Mentor and demo placement-sensitivity simulator"
+requires-python = ">=3.12,<3.13"   # Serving image, CI and released model compatibility target
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+extend-exclude = [".venv312", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B"]
+ignore = ["B905"]   # zip(strict=...) is a style choice; the zipped sequences here are built to equal length
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]

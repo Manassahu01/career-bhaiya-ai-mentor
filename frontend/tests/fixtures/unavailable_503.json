@@ -1,0 +1,9 @@
+{
+  "error": {
+    "action": "Regenerate the artifacts in the pinned environment with `python train_model.py` (see docs/OPERATIONS.md), or restore a matching set of artifact files.",
+    "code": "artifacts_missing",
+    "message": "Required model artifacts were not found: metadata.json, placement_full.joblib, placement_early.joblib. Looked in the models directory (PLACEMENT_MODELS_DIR or ./models)."
+  },
+  "model_loaded": false,
+  "status": "unavailable"
+}

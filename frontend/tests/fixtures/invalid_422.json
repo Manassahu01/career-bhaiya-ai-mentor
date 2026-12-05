@@ -1,0 +1,19 @@
+{
+  "detail": [
+    {
+      "loc": [
+        "body",
+        "study_hours"
+      ],
+      "msg": "Input should be less than or equal to 12",
+      "type": "less_than_equal"
+    }
+  ],
+  "error": {
+    "code": "invalid_input",
+    "fields": [
+      "study_hours"
+    ],
+    "message": "One or more inputs are missing or outside the accepted range."
+  }
+}

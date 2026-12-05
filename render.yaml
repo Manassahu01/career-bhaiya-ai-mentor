@@ -1,0 +1,47 @@
+# Render blueprint for the Docker image.
+# The container NEVER trains on start-up: it loads and validates the committed artifacts in backend/artifacts/.
+# Set GEMINI_API_KEY and optionally GROQ_API_KEY in the Render dashboard (Environment tab) to enable
+# dual-provider AI Student Mentor failover (/api/chat, /api/chat/stream, /api/career-plan).
+services:
+  - type: web
+    name: student-placement-prediction
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CAREER_BHAIYA_DEMO_MODE
+        value: "true"
+      - key: PLACEMENT_STRICT_STARTUP
+        value: "1"
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: MENTOR_PRIMARY_PROVIDER
+        value: "gemini"
+      - key: MENTOR_FALLBACK_PROVIDER
+        value: "groq"
+      - key: MENTOR_REQUEST_TIMEOUT_SECONDS
+        value: "30"
+      - key: MENTOR_MAX_RETRIES
+        value: "1"
+      - key: GEMINI_MODEL
+        value: "gemini-3.8-flash"
+      - key: GEMINI_FALLBACK_MODEL
+        value: "gemini-3.5-flash-lite"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: ""
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: MENTOR_WEB_SEARCH_ENABLED
+        value: "1"
+      - key: MENTOR_WEB_SEARCH_MAX_RESULTS
+        value: "4"
+      - key: MENTOR_WEB_SEARCH_TIMEOUT_SECONDS
+        value: "8"
+      - key: MENTOR_EMBEDDING_PROVIDER
+        value: "fastembed"
+      - key: MENTOR_RETRIEVAL_MIN_SCORE
+        value: "0.48"

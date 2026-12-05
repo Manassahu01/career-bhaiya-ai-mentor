@@ -1,0 +1,44 @@
+{
+  "index_schema_version": 2,
+  "index_backend": "faiss-flatip",
+  "created_at": "2026-12-01T19:23:17.793577+00:00",
+  "embedding_provider": "fastembed",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dimension": 384,
+  "document_count": 12,
+  "chunk_count": 72,
+  "chunk_size": 750,
+  "chunk_overlap": 120,
+  "corpus_hash": "957935e57016feaffcc782e11ca5c9be295e1ebbad24189f2e670750dd31e135",
+  "source_ids": [
+    "kb-career-backgrounds",
+    "kb-career-data-roles",
+    "kb-career-exploration-and-product",
+    "kb-learning-academic-strategies",
+    "kb-learning-communication-skills",
+    "kb-prep-interviews",
+    "kb-prep-resume-internships",
+    "kb-skills-cloud-devops",
+    "kb-skills-generative-ai",
+    "kb-skills-programming-fundamentals",
+    "kb-skills-projects",
+    "kb-skills-roadmap"
+  ],
+  "categories": [
+    "career_paths",
+    "interview_preparation",
+    "learning",
+    "skills"
+  ],
+  "topics": [
+    "academic_growth",
+    "career_exploration",
+    "career_paths",
+    "cloud_devops",
+    "communication_skills",
+    "generative_ai",
+    "interview_preparation",
+    "programming_fundamentals",
+    "skills"
+  ]
+}

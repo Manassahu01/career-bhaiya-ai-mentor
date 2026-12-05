@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+
+  /* Editorial Brand Accents */
+  --vermilion-400: #eb9573;
+  --vermilion-500: #dc7957;
+  --vermilion-600: #cf6846;
+  --vermilion-700: #94472e;
+  --olive-500: #687664;
+  --olive-700: #565a3b;
+
+  /* Reference-student / milestone marker */
+  --mark-500: #e5b82e;
+  --mark-700: #855c00;
+
+  /* Warm Neutral Surfaces */
+  --bg: #f8f7f3;
+  --surface: #ffffff;
+  --surface-2: #f0ede7;
+  --surface-3: #e8e3da;
+  --border: #e2ddd2;
+  --border-strong: #c9c2b2;
+
+  /* Ink & Typography */
+  --text: #171717;
+  --text-2: #343434;
+  --text-3: #646158;
+  --on-accent: #171717;
+
+  /* Interactive */
+  --accent: var(--vermilion-500);
+  --accent-hover: var(--vermilion-600);
+  --accent-wash: rgba(204, 107, 72, 0.11);
+  --accent-text: var(--vermilion-700);
+  --olive: var(--olive-500);
+  --olive-wash: rgba(119, 123, 84, 0.12);
+  --olive-text: var(--olive-700);
+  --focus: #171717;
+  --mark: var(--mark-500);
+  --mark-edge: #171717;
+
+  /* Semantic Status */
+  --pos: #15803d;
+  --pos-wash: #ecfdf3;
+  --neg: #b91c1c;
+  --neg-wash: #fef2f2;
+  --warn: #a16207;
+  --warn-wash: #fefce8;
+  --info: #565a3b;
+  --info-wash: rgba(119, 123, 84, 0.13);
+
+  /* Brand Mark */
+  --brand-mark-bg: #171717;
+  --brand-mark-line: #dc7957;
+  --brand-mark-tick: #f8f7f3;
+
+  /* Typography */
+  --font-editorial: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-display: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 1.875rem;
+  --fs-3xl: clamp(1.9rem, 1.35rem + 1.95vw, 2.75rem);
+  --fs-figure: clamp(3.25rem, 2.2rem + 3.8vw, 4.75rem);
+
+  /* Spacing Scale (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+
+  /* Radii & Subtle Editorial Depth */
+  --r-1: 5px;
+  --r-2: 8px;
+  --r-3: 14px;
+  --r-4: 18px;
+  --r-pill: 999px;
+  --shadow-subtle: 0 1px 2px rgba(23, 23, 23, 0.04), 0 4px 12px -6px rgba(23, 23, 23, 0.08);
+  --shadow-float: 0 2px 4px rgba(23, 23, 23, 0.05), 0 18px 36px -14px rgba(23, 23, 23, 0.16);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms;
+  --t-base: 220ms;
+
+  /* SaaS Shell Dimensions */
+  --sidebar-w: 232px;
+  --sidebar-collapsed-w: 72px;
+  --appbar-h: 62px;
+  --tabbar-h: 64px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --page-max: 1320px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #191918;
+  --surface: #232321;
+  --surface-2: #2b2a27;
+  --surface-3: #353330;
+  --border: #393834;
+  --border-strong: #55514c;
+
+  --text: #f4f0e8;
+  --text-2: #d1cbc3;
+  --text-3: #b5afa7;
+  --on-accent: #191918;
+
+  --accent: #ed9978;
+  --accent-hover: #f6ad90;
+  --accent-wash: rgba(232, 121, 82, 0.13);
+  --accent-text: #ed9978;
+  --olive: #9ca376;
+  --olive-wash: rgba(156, 163, 118, 0.16);
+  --olive-text: #c4cbbf;
+  --focus: #ed9978;
+  --mark: #f0cf5b;
+  --mark-edge: #191918;
+
+  --pos: #84c7a8;
+  --pos-wash: rgba(74, 222, 128, 0.14);
+  --neg: #f87171;
+  --neg-wash: rgba(248, 113, 113, 0.15);
+  --warn: #facc15;
+  --warn-wash: rgba(250, 204, 21, 0.14);
+  --info: #c4cbbf;
+  --info-wash: rgba(156, 163, 118, 0.16);
+
+  --brand-mark-bg: #ed9978;
+  --brand-mark-line: #191918;
+  --brand-mark-tick: #191918;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.28), 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 4px 10px rgba(0, 0, 0, 0.4), 0 22px 44px -14px rgba(0, 0, 0, 0.72);
+}

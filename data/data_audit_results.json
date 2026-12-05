@@ -1,0 +1,1047 @@
+{
+  "cleaning": {
+    "rows_raw": 10000,
+    "rows_kept": 9950,
+    "exact_duplicate_rows_removed": 50,
+    "rows_sharing_all_values_but_kept": 0,
+    "target_labels_changed": 0,
+    "gender_distinct_spellings": 6,
+    "branch_distinct_spellings": 21,
+    "branch_missing_to_unknown": 99,
+    "branch_unrecognised_to_unknown": 0,
+    "numeric_rules": {
+      "study_hours": {
+        "plausible_range_inclusive": [
+          0,
+          12
+        ],
+        "below_range": 0,
+        "above_range": 8,
+        "values_set_to_missing": 8,
+        "non_numeric_set_to_missing": 0,
+        "originally_missing": 298,
+        "missing_after_cleaning": 306,
+        "observed_min": 0.0,
+        "observed_max": 21.3,
+        "out_of_range_values": [
+          16.0,
+          16.6,
+          18.8,
+          19.9,
+          20.0,
+          20.0,
+          20.9,
+          21.3
+        ],
+        "values_at_range_boundary_kept": 164
+      },
+      "attendance": {
+        "plausible_range_inclusive": [
+          0,
+          100
+        ],
+        "below_range": 0,
+        "above_range": 0,
+        "values_set_to_missing": 0,
+        "non_numeric_set_to_missing": 0,
+        "originally_missing": 398,
+        "missing_after_cleaning": 398,
+        "observed_min": 33.9,
+        "observed_max": 100.0,
+        "out_of_range_values": [],
+        "values_at_range_boundary_kept": 147
+      },
+      "sleep_hours": {
+        "plausible_range_inclusive": [
+          3,
+          12
+        ],
+        "below_range": 4,
+        "above_range": 3,
+        "values_set_to_missing": 7,
+        "non_numeric_set_to_missing": 0,
+        "originally_missing": 298,
+        "missing_after_cleaning": 305,
+        "observed_min": 1.0,
+        "observed_max": 14.0,
+        "out_of_range_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.5,
+          14.0,
+          14.0,
+          14.0
+        ],
+        "values_at_range_boundary_kept": 2
+      },
+      "internet_usage": {
+        "plausible_range_inclusive": [
+          0,
+          12
+        ],
+        "below_range": 0,
+        "above_range": 6,
+        "values_set_to_missing": 6,
+        "non_numeric_set_to_missing": 0,
+        "originally_missing": 298,
+        "missing_after_cleaning": 304,
+        "observed_min": 0.2,
+        "observed_max": 21.5,
+        "out_of_range_values": [
+          12.3,
+          19.0,
+          19.3,
+          19.5,
+          21.0,
+          21.5
+        ],
+        "values_at_range_boundary_kept": 0
+      },
+      "assignments_completed": {
+        "plausible_range_inclusive": [
+          0,
+          20
+        ],
+        "below_range": 0,
+        "above_range": 0,
+        "values_set_to_missing": 0,
+        "non_numeric_set_to_missing": 0,
+        "originally_missing": 248,
+        "missing_after_cleaning": 248,
+        "observed_min": 0.0,
+        "observed_max": 20.0,
+        "out_of_range_values": [],
+        "values_at_range_boundary_kept": 637
+      },
+      "previous_score": {
+        "plausible_range_inclusive": [
+          0,
+          100
+        ],
+        "below_range": 0,
+        "above_range": 0,
+        "values_set_to_missing": 0,
+        "non_numeric_set_to_missing": 0,
+        "originally_missing": 348,
+        "missing_after_cleaning": 348,
+        "observed_min": 20.0,
+        "observed_max": 100.0,
+        "out_of_range_values": [],
+        "values_at_range_boundary_kept": 15
+      },
+      "exam_score": {
+        "plausible_range_inclusive": [
+          0,
+          100
+        ],
+        "below_range": 0,
+        "above_range": 0,
+        "values_set_to_missing": 0,
+        "non_numeric_set_to_missing": 0,
+        "originally_missing": 0,
+        "missing_after_cleaning": 0,
+        "observed_min": 0.0,
+        "observed_max": 100.0,
+        "out_of_range_values": [],
+        "values_at_range_boundary_kept": 17
+      }
+    },
+    "records_with_any_out_of_range_value": 21,
+    "values_set_to_missing_total": 21
+  },
+  "scope": {
+    "uses_test_rows": false,
+    "seed": 42,
+    "cv": "5-fold x 3 repeats on training rows",
+    "n_train": 7960,
+    "placed_rate_train": 0.4880653266331658,
+    "note": "Corrected resampled t-test (Nadeau-Bengio); approximate. Absence of a detectable effect is not proof of no effect."
+  },
+  "missingness": {
+    "columns": [
+      {
+        "column": "study_hours",
+        "n_missing": 250,
+        "share_missing": 0.031407035175879394,
+        "placed_rate_when_missing": 0.476,
+        "placed_rate_when_observed": 0.48845654993514914,
+        "fisher_p": 0.7003802225726855,
+        "holm_p": 1.0
+      },
+      {
+        "column": "attendance",
+        "n_missing": 314,
+        "share_missing": 0.039447236180904524,
+        "placed_rate_when_missing": 0.4426751592356688,
+        "placed_rate_when_observed": 0.48992937483651583,
+        "fisher_p": 0.10681411036600334,
+        "holm_p": 0.7476987725620234
+      },
+      {
+        "column": "sleep_hours",
+        "n_missing": 243,
+        "share_missing": 0.030527638190954776,
+        "placed_rate_when_missing": 0.46502057613168724,
+        "placed_rate_when_observed": 0.4887909809511468,
+        "fisher_p": 0.47414742323789927,
+        "holm_p": 1.0
+      },
+      {
+        "column": "internet_usage",
+        "n_missing": 235,
+        "share_missing": 0.029522613065326633,
+        "placed_rate_when_missing": 0.5191489361702127,
+        "placed_rate_when_observed": 0.48711974110032363,
+        "fisher_p": 0.35393648993630084,
+        "holm_p": 1.0
+      },
+      {
+        "column": "assignments_completed",
+        "n_missing": 196,
+        "share_missing": 0.024623115577889446,
+        "placed_rate_when_missing": 0.49489795918367346,
+        "placed_rate_when_observed": 0.487892838742916,
+        "fisher_p": 0.8850275021411237,
+        "holm_p": 1.0
+      },
+      {
+        "column": "previous_score",
+        "n_missing": 273,
+        "share_missing": 0.0342964824120603,
+        "placed_rate_when_missing": 0.4725274725274725,
+        "placed_rate_when_observed": 0.48861714583062316,
+        "fisher_p": 0.6223873933382982,
+        "holm_p": 1.0
+      },
+      {
+        "column": "exam_score",
+        "n_missing": 0
+      },
+      {
+        "column": "branch",
+        "n_missing": 72,
+        "share_missing": 0.009045226130653266,
+        "placed_rate_when_missing": 0.5,
+        "placed_rate_when_observed": 0.48795638945233266,
+        "fisher_p": 0.9058840168893001,
+        "holm_p": 1.0
+      }
+    ],
+    "rows_with_k_missing": {
+      "observed": [
+        6510,
+        1322,
+        123,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_if_independent": [
+        6503.790800250495,
+        1335.1586089221855,
+        115.46473855759062,
+        5.433921982156405,
+        0.14952373116944231,
+        0.0023863148246078287,
+        2.017368691747558e-05,
+        6.789168710708421e-08,
+        0.0
+      ]
+    },
+    "max_abs_pairwise_phi": 0.016579513125192624
+  },
+  "missingness_predictable_from_other_inputs": [
+    {
+      "column": "study_hours",
+      "cv_auc_mean": 0.48836230004323394,
+      "cv_auc_sd": 0.0350515898743033
+    },
+    {
+      "column": "attendance",
+      "cv_auc_mean": 0.5106604189200123,
+      "cv_auc_sd": 0.03687003038347098
+    },
+    {
+      "column": "sleep_hours",
+      "cv_auc_mean": 0.5156551227270705,
+      "cv_auc_sd": 0.042434440469858975
+    },
+    {
+      "column": "internet_usage",
+      "cv_auc_mean": 0.5169492070049805,
+      "cv_auc_sd": 0.033351691602988044
+    },
+    {
+      "column": "assignments_completed",
+      "cv_auc_mean": 0.47693153649898495,
+      "cv_auc_sd": 0.04303933885454123
+    },
+    {
+      "column": "previous_score",
+      "cv_auc_mean": 0.5230855653396341,
+      "cv_auc_sd": 0.03159838715290991
+    },
+    {
+      "column": "branch",
+      "cv_auc_mean": 0.5255968865312303,
+      "cv_auc_sd": 0.047122991462891554
+    }
+  ],
+  "missing_indicator_validation": [
+    {
+      "variant": "full",
+      "model": "logistic_regression",
+      "logloss_without_indicators": 0.36567401671761374,
+      "logloss_with_indicators": 0.3660054021235533,
+      "delta_logloss_with_minus_without": {
+        "mean": 0.0003313854059394513,
+        "ci95": [
+          -0.0006144414068296169,
+          0.0012772122187085194
+        ],
+        "p": 0.4648215811396914,
+        "folds": 15
+      },
+      "delta_auc_with_minus_without": {
+        "mean": -0.00017181072395801392,
+        "ci95": [
+          -0.0007129440353878212,
+          0.00036932258747179343
+        ],
+        "p": 0.5069960921362421,
+        "folds": 15
+      }
+    },
+    {
+      "variant": "full",
+      "model": "gradient_boosting",
+      "logloss_without_indicators": 0.3715271838747227,
+      "logloss_with_indicators": 0.37162150777631364,
+      "delta_logloss_with_minus_without": {
+        "mean": 9.432390159099801e-05,
+        "ci95": [
+          -0.00040633196874190333,
+          0.0005949797719238994
+        ],
+        "p": 0.6922595462989928,
+        "folds": 15
+      },
+      "delta_auc_with_minus_without": {
+        "mean": -1.1896208215208166e-05,
+        "ci95": [
+          -0.0003003140892207748,
+          0.0002765216727903585
+        ],
+        "p": 0.9307602723491952,
+        "folds": 15
+      }
+    },
+    {
+      "variant": "early",
+      "model": "logistic_regression",
+      "logloss_without_indicators": 0.3829731229673313,
+      "logloss_with_indicators": 0.38321907734311217,
+      "delta_logloss_with_minus_without": {
+        "mean": 0.0002459543757809509,
+        "ci95": [
+          -0.0006537442789818755,
+          0.0011456530305437773
+        ],
+        "p": 0.5669883170476977,
+        "folds": 15
+      },
+      "delta_auc_with_minus_without": {
+        "mean": -8.46420478321915e-05,
+        "ci95": [
+          -0.0005743898658895864,
+          0.00040510577022520345
+        ],
+        "p": 0.7164252032560888,
+        "folds": 15
+      }
+    },
+    {
+      "variant": "early",
+      "model": "gradient_boosting",
+      "logloss_without_indicators": 0.3915373881010767,
+      "logloss_with_indicators": 0.3912103888611006,
+      "delta_logloss_with_minus_without": {
+        "mean": -0.00032699923997617415,
+        "ci95": [
+          -0.0006922130668085527,
+          3.821458685620443e-05
+        ],
+        "p": 0.07541847557892481,
+        "folds": 15
+      },
+      "delta_auc_with_minus_without": {
+        "mean": 0.000187286322255642,
+        "ci95": [
+          -0.00010937921609664554,
+          0.0004839518606079296
+        ],
+        "p": 0.19718619721450922,
+        "folds": 15
+      }
+    }
+  ],
+  "redundancy": {
+    "full": {
+      "complete_case_rows": 6563,
+      "tests": [
+        {
+          "feature": "study_hours",
+          "df": 1,
+          "lrt_chi2": 0.0028961556245121756,
+          "p": 0.9570818079634503,
+          "holm_p": 1.0
+        },
+        {
+          "feature": "attendance",
+          "df": 1,
+          "lrt_chi2": 0.13117988691010396,
+          "p": 0.7172118149553661,
+          "holm_p": 1.0
+        },
+        {
+          "feature": "sleep_hours",
+          "df": 1,
+          "lrt_chi2": 0.32172619573429984,
+          "p": 0.5705721066378345,
+          "holm_p": 1.0
+        },
+        {
+          "feature": "internet_usage",
+          "df": 1,
+          "lrt_chi2": 0.2190302620347211,
+          "p": 0.6397798054394586,
+          "holm_p": 1.0
+        },
+        {
+          "feature": "assignments_completed",
+          "df": 1,
+          "lrt_chi2": 177.23608436694667,
+          "p": 1.9450041688614907e-40,
+          "holm_p": 1.3615029182030434e-39
+        },
+        {
+          "feature": "previous_score",
+          "df": 1,
+          "lrt_chi2": 149.00976545080084,
+          "p": 2.8536852412930438e-34,
+          "holm_p": 1.7122111447758264e-33
+        },
+        {
+          "feature": "exam_score",
+          "df": 1,
+          "lrt_chi2": 192.31026974111228,
+          "p": 9.955536573188187e-44,
+          "holm_p": 7.96442925855055e-43
+        },
+        {
+          "feature": "extracurricular",
+          "df": 1,
+          "lrt_chi2": 547.7772110039095,
+          "p": 3.8329999297460348e-121,
+          "holm_p": 3.4496999367714315e-120
+        },
+        {
+          "feature": "branch",
+          "df": 6,
+          "lrt_chi2": 156.81295691029663,
+          "p": 2.8005917780449025e-31,
+          "holm_p": 1.4002958890224513e-30
+        }
+      ],
+      "group_of_four": {
+        "features": [
+          "study_hours",
+          "attendance",
+          "sleep_hours",
+          "internet_usage"
+        ],
+        "df": 4,
+        "lrt_chi2": 0.7179958083243037,
+        "p": 0.9490912689467091
+      },
+      "effects_of_candidates": [
+        {
+          "feature": "study_hours",
+          "log_odds_per_sd": -0.002193198565540659,
+          "ci95": [
+            -0.11911908562156302,
+            0.10092763311779146
+          ],
+          "odds_ratio_per_sd_ci95": [
+            0.8877020819130902,
+            1.1061965868686954
+          ],
+          "marginal_corr_with_label": 0.3847526759632698
+        },
+        {
+          "feature": "attendance",
+          "log_odds_per_sd": 0.02145379846007882,
+          "ci95": [
+            -0.09305796325755063,
+            0.14173284499144997
+          ],
+          "odds_ratio_per_sd_ci95": [
+            0.9111406860832612,
+            1.1522687730396821
+          ],
+          "marginal_corr_with_label": 0.49011044102251744
+        },
+        {
+          "feature": "sleep_hours",
+          "log_odds_per_sd": 0.021915557873355185,
+          "ci95": [
+            -0.04855492238008932,
+            0.09646448464290092
+          ],
+          "odds_ratio_per_sd_ci95": [
+            0.9526050185341545,
+            1.1012704684352983
+          ],
+          "marginal_corr_with_label": 0.022925631579543554
+        },
+        {
+          "feature": "internet_usage",
+          "log_odds_per_sd": 0.01911097232513398,
+          "ci95": [
+            -0.06922057719439569,
+            0.1046075630619077
+          ],
+          "odds_ratio_per_sd_ci95": [
+            0.9331208322011638,
+            1.1102748120019494
+          ],
+          "marginal_corr_with_label": -0.283413076193544
+        }
+      ]
+    },
+    "early": {
+      "complete_case_rows": 6563,
+      "tests": [
+        {
+          "feature": "study_hours",
+          "df": 1,
+          "lrt_chi2": 62.427503520450045,
+          "p": 2.764355743514102e-15,
+          "holm_p": 1.1057422974056409e-14
+        },
+        {
+          "feature": "attendance",
+          "df": 1,
+          "lrt_chi2": 10.65155330743255,
+          "p": 0.001099785021439636,
+          "holm_p": 0.001099785021439636
+        },
+        {
+          "feature": "sleep_hours",
+          "df": 1,
+          "lrt_chi2": 13.350302531372108,
+          "p": 0.0002583809388157009,
+          "holm_p": 0.0005167618776314018
+        },
+        {
+          "feature": "internet_usage",
+          "df": 1,
+          "lrt_chi2": 15.908269511730396,
+          "p": 6.648758096150737e-05,
+          "holm_p": 0.0001994627428845221
+        },
+        {
+          "feature": "assignments_completed",
+          "df": 1,
+          "lrt_chi2": 410.9764910792055,
+          "p": 2.2468291623537408e-91,
+          "holm_p": 1.3480974974122446e-90
+        },
+        {
+          "feature": "previous_score",
+          "df": 1,
+          "lrt_chi2": 541.9909091574154,
+          "p": 6.95530027439397e-120,
+          "holm_p": 5.564240219515176e-119
+        },
+        {
+          "feature": "extracurricular",
+          "df": 1,
+          "lrt_chi2": 521.5865876467442,
+          "p": 1.9114359130273908e-115,
+          "holm_p": 1.3380051391191736e-114
+        },
+        {
+          "feature": "branch",
+          "df": 6,
+          "lrt_chi2": 141.15377599648127,
+          "p": 5.720676408454624e-28,
+          "holm_p": 2.8603382042273118e-27
+        }
+      ],
+      "group_of_four": {
+        "features": [
+          "study_hours",
+          "attendance",
+          "sleep_hours",
+          "internet_usage"
+        ],
+        "df": 4,
+        "lrt_chi2": 172.33118007355552,
+        "p": 3.304492658881586e-36
+      },
+      "effects_of_candidates": [
+        {
+          "feature": "study_hours",
+          "log_odds_per_sd": 0.36394190996686293,
+          "ci95": [
+            0.26178319150789914,
+            0.4614431165718271
+          ],
+          "odds_ratio_per_sd_ci95": [
+            1.2992448245797872,
+            1.5863616386916886
+          ],
+          "marginal_corr_with_label": 0.3847526759632698
+        },
+        {
+          "feature": "attendance",
+          "log_odds_per_sd": 0.1846796719241837,
+          "ci95": [
+            0.07251281923385877,
+            0.3001489954489094
+          ],
+          "odds_ratio_per_sd_ci95": [
+            1.0752065893265246,
+            1.3500599453789388
+          ],
+          "marginal_corr_with_label": 0.49011044102251744
+        },
+        {
+          "feature": "sleep_hours",
+          "log_odds_per_sd": 0.1293262869498487,
+          "ci95": [
+            0.06297130359542709,
+            0.20272190637815635
+          ],
+          "odds_ratio_per_sd_ci95": [
+            1.0649962772287578,
+            1.224731830774533
+          ],
+          "marginal_corr_with_label": 0.022925631579543554
+        },
+        {
+          "feature": "internet_usage",
+          "log_odds_per_sd": -0.1553124210768564,
+          "ci95": [
+            -0.24187699338118412,
+            -0.07996684222642954
+          ],
+          "odds_ratio_per_sd_ci95": [
+            0.7851527505972508,
+            0.9231469553768886
+          ],
+          "marginal_corr_with_label": -0.283413076193544
+        }
+      ]
+    },
+    "vif_full": [
+      {
+        "feature": "study_hours",
+        "vif": 2.1377107765171544
+      },
+      {
+        "feature": "attendance",
+        "vif": 2.4423084776515456
+      },
+      {
+        "feature": "sleep_hours",
+        "vif": 1.0390882199078337
+      },
+      {
+        "feature": "internet_usage",
+        "vif": 1.3087700475005233
+      },
+      {
+        "feature": "assignments_completed",
+        "vif": 2.8640339341846053
+      },
+      {
+        "feature": "previous_score",
+        "vif": 2.9056650027933553
+      },
+      {
+        "feature": "exam_score",
+        "vif": 6.634820804150309
+      }
+    ],
+    "vif_early": [
+      {
+        "feature": "study_hours",
+        "vif": 1.6182183210696583
+      },
+      {
+        "feature": "attendance",
+        "vif": 2.330245457062441
+      },
+      {
+        "feature": "sleep_hours",
+        "vif": 1.000355322419201
+      },
+      {
+        "feature": "internet_usage",
+        "vif": 1.1929723145232025
+      },
+      {
+        "feature": "assignments_completed",
+        "vif": 2.3662058511066966
+      },
+      {
+        "feature": "previous_score",
+        "vif": 2.006669222967987
+      }
+    ],
+    "ablation": [
+      {
+        "variant": "full",
+        "model": "logistic_regression",
+        "dropped": [
+          "study_hours"
+        ],
+        "logloss_all_inputs": 0.36567401671761374,
+        "logloss_after_drop": 0.3655155905437215,
+        "delta_logloss_drop_minus_all": {
+          "mean": -0.00015842617389230467,
+          "ci95": [
+            -0.00033205967219122976,
+            1.5207324406620428e-05
+          ],
+          "p": 0.07060039888022933,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": 6.21129455484981e-05,
+          "ci95": [
+            -1.2073851261145495e-05,
+            0.0001362997423581417
+          ],
+          "p": 0.09414598459772527,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "full",
+        "model": "logistic_regression",
+        "dropped": [
+          "attendance"
+        ],
+        "logloss_all_inputs": 0.36567401671761374,
+        "logloss_after_drop": 0.3655622991352207,
+        "delta_logloss_drop_minus_all": {
+          "mean": -0.00011171758239307088,
+          "ci95": [
+            -0.0002568889947406974,
+            3.3453829954555636e-05
+          ],
+          "p": 0.12107978008131969,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": 5.7901898392683414e-05,
+          "ci95": [
+            -1.1567145910985144e-05,
+            0.00012737094269635196
+          ],
+          "p": 0.09548929126151723,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "full",
+        "model": "logistic_regression",
+        "dropped": [
+          "sleep_hours"
+        ],
+        "logloss_all_inputs": 0.36567401671761374,
+        "logloss_after_drop": 0.3656229043854865,
+        "delta_logloss_drop_minus_all": {
+          "mean": -5.111233212721222e-05,
+          "ci95": [
+            -0.00014393888804879507,
+            4.171422379437063e-05
+          ],
+          "p": 0.2572908304595777,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": 2.8529844480762456e-05,
+          "ci95": [
+            -3.1510007267233034e-05,
+            8.856969622875795e-05
+          ],
+          "p": 0.3254151534017058,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "full",
+        "model": "logistic_regression",
+        "dropped": [
+          "internet_usage"
+        ],
+        "logloss_all_inputs": 0.36567401671761374,
+        "logloss_after_drop": 0.36550525368649617,
+        "delta_logloss_drop_minus_all": {
+          "mean": -0.0001687630311176321,
+          "ci95": [
+            -0.0004600566740712754,
+            0.00012253061183601122
+          ],
+          "p": 0.23442710019011184,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": 7.45355346582451e-05,
+          "ci95": [
+            -6.179062390304861e-05,
+            0.0002108616932195388
+          ],
+          "p": 0.2605037797250867,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "full",
+        "model": "logistic_regression",
+        "dropped": [
+          "study_hours",
+          "attendance",
+          "sleep_hours",
+          "internet_usage"
+        ],
+        "logloss_all_inputs": 0.36567401671761374,
+        "logloss_after_drop": 0.365167651837308,
+        "delta_logloss_drop_minus_all": {
+          "mean": -0.0005063648803058282,
+          "ci95": [
+            -0.0008367179027112798,
+            -0.0001760118579003765
+          ],
+          "p": 0.005394510666117946,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": 0.0002467673633317717,
+          "ci95": [
+            9.077623097832586e-05,
+            0.0004027584956852175
+          ],
+          "p": 0.004374178362664947,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "full",
+        "model": "gradient_boosting",
+        "dropped": [
+          "study_hours",
+          "attendance",
+          "sleep_hours",
+          "internet_usage"
+        ],
+        "logloss_all_inputs": 0.3715271838747227,
+        "logloss_after_drop": 0.37045749151989266,
+        "delta_logloss_drop_minus_all": {
+          "mean": -0.0010696923548300318,
+          "ci95": [
+            -0.0019355636440079329,
+            -0.00020382106565213084
+          ],
+          "p": 0.019041873415677302,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": 0.0003774151013414828,
+          "ci95": [
+            -8.151841034868113e-05,
+            0.0008363486130316467
+          ],
+          "p": 0.09956287297543542,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "early",
+        "model": "logistic_regression",
+        "dropped": [
+          "study_hours"
+        ],
+        "logloss_all_inputs": 0.3829731229673313,
+        "logloss_after_drop": 0.388024754435729,
+        "delta_logloss_drop_minus_all": {
+          "mean": 0.005051631468397658,
+          "ci95": [
+            0.002615146414783458,
+            0.007488116522011859
+          ],
+          "p": 0.0005527350379308249,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": -0.0025860040583966775,
+          "ci95": [
+            -0.003787362368244827,
+            -0.0013846457485485282
+          ],
+          "p": 0.00039949578730433965,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "early",
+        "model": "logistic_regression",
+        "dropped": [
+          "attendance"
+        ],
+        "logloss_all_inputs": 0.3829731229673313,
+        "logloss_after_drop": 0.38377480846289874,
+        "delta_logloss_drop_minus_all": {
+          "mean": 0.0008016854955674317,
+          "ci95": [
+            -0.00023682691787014836,
+            0.001840197909005012
+          ],
+          "p": 0.12002087227884209,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": -0.00038857437630439583,
+          "ci95": [
+            -0.0009539249479821727,
+            0.00017677619537338096
+          ],
+          "p": 0.16257132948450698,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "early",
+        "model": "logistic_regression",
+        "dropped": [
+          "sleep_hours"
+        ],
+        "logloss_all_inputs": 0.3829731229673313,
+        "logloss_after_drop": 0.38344617475277787,
+        "delta_logloss_drop_minus_all": {
+          "mean": 0.0004730517854464914,
+          "ci95": [
+            -0.00034274632473518167,
+            0.0012888498956281644
+          ],
+          "p": 0.2340386884613307,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": -0.000192444855021523,
+          "ci95": [
+            -0.0006440487743999983,
+            0.0002591590643569523
+          ],
+          "p": 0.3762042680529426,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "early",
+        "model": "logistic_regression",
+        "dropped": [
+          "internet_usage"
+        ],
+        "logloss_all_inputs": 0.3829731229673313,
+        "logloss_after_drop": 0.38441823280231485,
+        "delta_logloss_drop_minus_all": {
+          "mean": 0.0014451098349835452,
+          "ci95": [
+            -0.0008055431951882795,
+            0.00369576286515537
+          ],
+          "p": 0.19009191553005142,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": -0.000718404644785009,
+          "ci95": [
+            -0.0018773961343708327,
+            0.0004405868448008148
+          ],
+          "p": 0.20495623392467052,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "early",
+        "model": "logistic_regression",
+        "dropped": [
+          "study_hours",
+          "attendance",
+          "sleep_hours",
+          "internet_usage"
+        ],
+        "logloss_all_inputs": 0.3829731229673313,
+        "logloss_after_drop": 0.3966762273028553,
+        "delta_logloss_drop_minus_all": {
+          "mean": 0.013703104335523979,
+          "ci95": [
+            0.008841563449568254,
+            0.018564645221479704
+          ],
+          "p": 3.0105176836316363e-05,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": -0.006841267209365346,
+          "ci95": [
+            -0.00958901312037927,
+            -0.004093521298351423
+          ],
+          "p": 0.00010431815159549794,
+          "folds": 15
+        }
+      },
+      {
+        "variant": "early",
+        "model": "gradient_boosting",
+        "dropped": [
+          "study_hours",
+          "attendance",
+          "sleep_hours",
+          "internet_usage"
+        ],
+        "logloss_all_inputs": 0.3915373881010767,
+        "logloss_after_drop": 0.4015473330074539,
+        "delta_logloss_drop_minus_all": {
+          "mean": 0.010009944906377207,
+          "ci95": [
+            0.005443701030873699,
+            0.014576188781880717
+          ],
+          "p": 0.0003400826870321203,
+          "folds": 15
+        },
+        "delta_auc_drop_minus_all": {
+          "mean": -0.005903993388655963,
+          "ci95": [
+            -0.008612298808415433,
+            -0.0031956879688964926
+          ],
+          "p": 0.00035735310853320513,
+          "folds": 15
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+# Allow-list: ignore everything, then add back only what the Docker multi-stage build needs.
+*
+!backend/requirements.txt
+!backend/constraints.txt
+!backend/app/
+!backend/knowledge/
+!backend/artifacts/metadata.json
+!backend/artifacts/placement_full.joblib
+!backend/artifacts/placement_early.joblib
+!backend/artifacts/mentor_index/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/index.html
+!frontend/public/
+!frontend/src/
+**/node_modules
+**/__pycache__
+**/*.pyc
+frontend/dist

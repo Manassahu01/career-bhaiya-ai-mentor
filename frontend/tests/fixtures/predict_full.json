@@ -1,0 +1,89 @@
+{
+  "data_notice": "Demo project on a dataset that appears to be synthetic. Its origin, licence and label definition are unverified, so results do not describe real students or real placement outcomes.",
+  "decision_threshold": 0.5,
+  "explanation": {
+    "method": "local feature sensitivity against a reference student (two-point approximation; not causal, not Shapley, not additive)",
+    "note": "These numbers describe how this model's output responds to one input at a time, relative to a reference student. They are not causes, do not add up exactly, and do not show that changing an input would change a real student's outcome.",
+    "reference_probability": 0.4248,
+    "reference_student": [
+      {
+        "display": "3.4 h/day",
+        "feature": "study_hours",
+        "label": "Study time"
+      },
+      {
+        "display": "75.6%",
+        "feature": "attendance",
+        "label": "Attendance"
+      },
+      {
+        "display": "6.8 h/day",
+        "feature": "sleep_hours",
+        "label": "Sleep"
+      },
+      {
+        "display": "4.5 h/day",
+        "feature": "internet_usage",
+        "label": "Internet use"
+      },
+      {
+        "display": "13 of 20",
+        "feature": "assignments_completed",
+        "label": "Assignments completed"
+      },
+      {
+        "display": "61.9%",
+        "feature": "previous_score",
+        "label": "Previous score"
+      },
+      {
+        "display": "60.3%",
+        "feature": "exam_score",
+        "label": "Exam score"
+      },
+      {
+        "display": "No",
+        "feature": "extracurricular",
+        "label": "Extracurricular activities"
+      },
+      {
+        "display": "CSE",
+        "feature": "branch",
+        "label": "Branch"
+      }
+    ],
+    "sum_of_shown_points": 57.4,
+    "total_change_points": 54.7
+  },
+  "model_name": "Logistic Regression",
+  "model_variant": "full",
+  "placement_probability": 0.9716,
+  "placement_status": "Placed",
+  "top_factors": [
+    {
+      "display": "82%",
+      "feature": "exam_score",
+      "impact_points": 30.3,
+      "label": "Exam score"
+    },
+    {
+      "display": "Yes",
+      "feature": "extracurricular",
+      "impact_points": 24.6,
+      "label": "Extracurricular activities"
+    },
+    {
+      "display": "78%",
+      "feature": "previous_score",
+      "impact_points": 13.9,
+      "label": "Previous score"
+    },
+    {
+      "display": "8 of 20",
+      "feature": "assignments_completed",
+      "impact_points": -11.4,
+      "label": "Assignments completed"
+    }
+  ],
+  "warnings": []
+}

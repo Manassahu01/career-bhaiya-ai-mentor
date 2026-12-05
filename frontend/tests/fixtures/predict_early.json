@@ -1,0 +1,84 @@
+{
+  "data_notice": "Demo project on a dataset that appears to be synthetic. Its origin, licence and label definition are unverified, so results do not describe real students or real placement outcomes.",
+  "decision_threshold": 0.5,
+  "explanation": {
+    "method": "local feature sensitivity against a reference student (two-point approximation; not causal, not Shapley, not additive)",
+    "note": "These numbers describe how this model's output responds to one input at a time, relative to a reference student. They are not causes, do not add up exactly, and do not show that changing an input would change a real student's outcome.",
+    "reference_probability": 0.4348,
+    "reference_student": [
+      {
+        "display": "3.4 h/day",
+        "feature": "study_hours",
+        "label": "Study time"
+      },
+      {
+        "display": "75.6%",
+        "feature": "attendance",
+        "label": "Attendance"
+      },
+      {
+        "display": "6.8 h/day",
+        "feature": "sleep_hours",
+        "label": "Sleep"
+      },
+      {
+        "display": "4.5 h/day",
+        "feature": "internet_usage",
+        "label": "Internet use"
+      },
+      {
+        "display": "13 of 20",
+        "feature": "assignments_completed",
+        "label": "Assignments completed"
+      },
+      {
+        "display": "61.9%",
+        "feature": "previous_score",
+        "label": "Previous score"
+      },
+      {
+        "display": "No",
+        "feature": "extracurricular",
+        "label": "Extracurricular activities"
+      },
+      {
+        "display": "CSE",
+        "feature": "branch",
+        "label": "Branch"
+      }
+    ],
+    "sum_of_shown_points": 50.0,
+    "total_change_points": 47.9
+  },
+  "model_name": "Logistic Regression",
+  "model_variant": "early",
+  "placement_probability": 0.9142,
+  "placement_status": "Placed",
+  "top_factors": [
+    {
+      "display": "Yes",
+      "feature": "extracurricular",
+      "impact_points": 30.0,
+      "label": "Extracurricular activities"
+    },
+    {
+      "display": "78%",
+      "feature": "previous_score",
+      "impact_points": 28.0,
+      "label": "Previous score"
+    },
+    {
+      "display": "8 of 20",
+      "feature": "assignments_completed",
+      "impact_points": -16.8,
+      "label": "Assignments completed"
+    },
+    {
+      "display": "5.5 h/day",
+      "feature": "study_hours",
+      "impact_points": 8.7,
+      "label": "Study time"
+    }
+  ],
+  "warnings": []
+}

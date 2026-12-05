@@ -1,0 +1,11 @@
+{
+  "artifact_schema_version": 1,
+  "compatibility_warnings": [],
+  "feature_count": 9,
+  "model_loaded": true,
+  "models": {
+    "early": "Logistic Regression",
+    "full": "Logistic Regression"
+  },
+  "status": "ok"
+}

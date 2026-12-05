@@ -1,0 +1,23 @@
+# Serving dependencies: exact versions that were tested together (see docs/reports/OPERATIONS.md).
+# Install with the constraints file so transitive packages are pinned too:
+#   pip install -r backend/requirements.txt -c backend/constraints.txt
+# Python >=3.11 is required by these scikit-learn / NumPy / pandas releases; only Python 3.12 has been verified.
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic==2.14.1
+scikit-learn==1.8.0
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.17.1
+joblib==1.5.3
+google-genai==1.75.0
+groq==1.7.0
+python-dotenv==1.2.4
+langchain==1.5.2
+langchain-core==1.8.5
+langchain-google-genai==4.2.7
+langchain-groq==1.2.1
+langchain-text-splitters==1.2.0
+fastembed==0.9.1
+faiss-cpu==1.16.0
+tavily-python==0.8.5

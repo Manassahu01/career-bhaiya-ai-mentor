@@ -1,0 +1,121 @@
+.summit-artwork {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  min-height: 185px;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--summit-paper, #efe7d8);
+}
+
+.summit-artwork > span {
+  position: absolute;
+  display: block;
+}
+
+.summit-artwork__sun {
+  width: 44%;
+  aspect-ratio: 1;
+  right: 12%;
+  top: 10%;
+  border-radius: 50%;
+  background-color: #cc583e;
+  background-image: radial-gradient(#79391c45 .48px, transparent .74px);
+  background-size: 2.7px 2.7px;
+}
+
+.summit-artwork__orbit {
+  width: 82%;
+  height: 85%;
+  top: 13%;
+  right: -1%;
+  transform: rotate(-19deg);
+  border: 1px solid #7e6a555e;
+  border-radius: 50%;
+}
+
+/* The polygon follows the photographed ridge. The transparent sky lets the
+   sun and the fine surveying line sit behind the same uninterrupted slope. */
+.summit-artwork__landscape {
+  left: 0;
+  bottom: -14%;
+  width: 100%;
+  height: 100%;
+  background: url('../assets/matterhorn.webp') center / 100% 100% no-repeat;
+  filter: grayscale(1) brightness(1.45) contrast(1.37) sepia(.15);
+  clip-path: polygon(
+    0.00% 70.62%, 2.24% 71.23%, 4.61% 71.23%, 8.55% 72.43%, 10.92% 71.63%,
+    11.71% 67.00%, 12.37% 65.19%, 14.47% 62.17%, 15.26% 59.96%, 15.79% 58.75%,
+    16.71% 58.15%, 19.08% 60.56%, 20.13% 59.96%, 21.05% 58.75%, 22.37% 58.15%,
+    23.82% 56.14%, 26.05% 53.52%, 27.63% 51.71%, 29.74% 49.90%, 31.05% 47.69%,
+    31.97% 46.08%, 32.63% 44.67%, 33.29% 44.06%, 33.82% 41.05%, 34.21% 39.03%,
+    35.13% 38.03%, 35.00% 37.02%, 35.66% 32.60%, 35.79% 30.18%, 36.32% 29.78%,
+    37.11% 28.37%, 37.63% 29.18%, 38.42% 28.37%, 39.08% 28.37%, 39.08% 26.56%,
+    39.61% 25.75%, 41.18% 25.96%, 41.58% 21.33%, 41.58% 19.52%, 42.11% 17.30%,
+    43.16% 16.10%, 43.55% 15.09%, 45.00% 13.28%, 45.39% 11.27%, 45.92% 10.66%,
+    46.97% 11.07%, 47.50% 11.67%, 49.34% 12.27%, 50.00% 13.08%, 51.05% 13.48%,
+    52.76% 15.49%, 53.42% 16.90%, 54.21% 17.30%, 55.00% 19.32%, 56.32% 20.52%,
+    57.50% 21.93%, 59.08% 24.55%, 59.74% 26.56%, 60.79% 28.57%, 61.05% 30.38%,
+    61.97% 31.59%, 62.50% 34.81%, 63.42% 36.82%, 64.08% 38.63%, 63.82% 43.06%,
+    64.21% 44.67%, 65.13% 45.88%, 66.58% 46.48%, 68.03% 47.89%, 68.95% 49.50%,
+    69.87% 50.70%, 70.53% 52.92%, 71.71% 53.92%, 72.50% 54.12%, 73.03% 54.93%,
+    73.55% 54.12%, 74.34% 55.13%, 75.00% 54.12%, 75.66% 54.33%, 76.84% 55.73%,
+    78.16% 57.55%, 79.47% 58.95%, 80.53% 60.16%, 82.89% 61.97%, 85.66% 63.58%,
+    88.42% 65.59%, 91.05% 67.81%, 94.21% 69.62%, 97.76% 72.43%, 99.21% 69.62%,
+    100.00% 68.41%, 100.00% 100.00%, 0.00% 100.00%
+  );
+}
+
+.summit-artwork__landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#211e1a66 .42px, transparent .68px);
+  background-size: 2.3px 2.3px;
+}
+
+.summit-artwork__register {
+  width: 11px;
+  height: 11px;
+  color: #695947;
+  background:
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+
+.summit-artwork__register--left {
+  left: 8%;
+  top: 24%;
+}
+
+.summit-artwork__register--right {
+  right: 6%;
+  top: 15%;
+  width: 8px;
+  height: 8px;
+}
+
+@container (max-width: 260px) {
+  .summit-artwork__landscape {
+    width: 215%;
+    height: auto;
+    aspect-ratio: 760 / 497;
+    left: -53%;
+    bottom: -6%;
+  }
+
+  .summit-artwork__sun {
+    width: 80%;
+    right: -3%;
+    top: 12%;
+  }
+
+  .summit-artwork__orbit {
+    width: 150%;
+    right: -55%;
+    height: 70%;
+    top: 14%;
+  }
+}

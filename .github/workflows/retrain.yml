@@ -1,0 +1,32 @@
+name: Retrain model artifacts (manual)
+
+# Training is an explicit, controlled operation. It is not part of normal CI or deployment.
+# Download the uploaded artifacts, review the changes, and commit them together with the regenerated
+# documents (run `python backend/training/train_model.py` locally for those: see docs/reports/OPERATIONS.md).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/constraints.txt
+      - run: pip install -r backend/requirements-dev.txt -c backend/constraints.txt
+      - name: Train into a scratch directory
+        run: python backend/training/train_model.py --models-dir "$RUNNER_TEMP/artifacts"
+      - name: Validate what was produced
+        env:
+          PYTHONPATH: backend
+        run: python -m app.ml.artifacts "$RUNNER_TEMP/artifacts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-artifacts
+          path: ${{ runner.temp }}/artifacts

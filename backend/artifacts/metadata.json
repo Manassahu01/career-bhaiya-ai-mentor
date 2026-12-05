@@ -1,0 +1,938 @@
+{
+  "trained_at": "2026-10-28T19:44:35+00:00",
+  "artifact_schema_version": 1,
+  "runtime": {
+    "python": "3.12.3",
+    "implementation": "CPython",
+    "libraries": {
+      "scikit-learn": "1.8.0",
+      "numpy": "2.4.4",
+      "pandas": "3.0.2",
+      "scipy": "1.17.1",
+      "joblib": "1.5.3"
+    }
+  },
+  "sklearn_version": "1.8.0",
+  "training": {
+    "command": "python train_model.py",
+    "profile": "standard",
+    "seed": 42,
+    "dataset_sha256": "0b77e7db7b5e6b252e0a7dcea368cf1f30046c5037714beb87e6628558ee83c9",
+    "evaluation_config": {
+      "profile": "standard",
+      "seed": 42,
+      "n_configs": 8,
+      "n_splits": 5,
+      "n_repeats": 2,
+      "calib_cv": 5,
+      "ece_bins": 10,
+      "ece_null_sims": 500,
+      "n_boot": 2000,
+      "ablation_repeats": 3,
+      "families": null
+    }
+  },
+  "artifact_files": {
+    "placement_full.joblib": {
+      "sha256": "9515b282cb3ded098883d7fa4f8029d4def80c27678cd8f5140e0289c79d7ec4",
+      "bytes": 4714
+    },
+    "placement_early.joblib": {
+      "sha256": "e70eb6a027990a7452c2caa64b6e3b238f1faa937b8345936178be11fba95ab7",
+      "bytes": 4650
+    }
+  },
+  "seed": 42,
+  "n_students": 9950,
+  "placed_rate": 0.4880402010050251,
+  "data": {
+    "disclosure": "Demo project on a dataset that appears to be synthetic. Its origin, licence and label definition are unverified, so results do not describe real students or real placement outcomes.",
+    "source_verified": false,
+    "cleaning": {
+      "rows_raw": 10000,
+      "rows_kept": 9950,
+      "exact_duplicate_rows_removed": 50,
+      "rows_sharing_all_values_but_kept": 0,
+      "target_labels_changed": 0,
+      "gender_distinct_spellings": 6,
+      "branch_distinct_spellings": 21,
+      "branch_missing_to_unknown": 99,
+      "branch_unrecognised_to_unknown": 0,
+      "numeric_rules": {
+        "study_hours": {
+          "plausible_range_inclusive": [
+            0,
+            12
+          ],
+          "below_range": 0,
+          "above_range": 8,
+          "values_set_to_missing": 8,
+          "non_numeric_set_to_missing": 0,
+          "originally_missing": 298,
+          "missing_after_cleaning": 306,
+          "observed_min": 0.0,
+          "observed_max": 21.3,
+          "out_of_range_values": [
+            16.0,
+            16.6,
+            18.8,
+            19.9,
+            20.0,
+            20.0,
+            20.9,
+            21.3
+          ],
+          "values_at_range_boundary_kept": 164
+        },
+        "attendance": {
+          "plausible_range_inclusive": [
+            0,
+            100
+          ],
+          "below_range": 0,
+          "above_range": 0,
+          "values_set_to_missing": 0,
+          "non_numeric_set_to_missing": 0,
+          "originally_missing": 398,
+          "missing_after_cleaning": 398,
+          "observed_min": 33.9,
+          "observed_max": 100.0,
+          "out_of_range_values": [],
+          "values_at_range_boundary_kept": 147
+        },
+        "sleep_hours": {
+          "plausible_range_inclusive": [
+            3,
+            12
+          ],
+          "below_range": 4,
+          "above_range": 3,
+          "values_set_to_missing": 7,
+          "non_numeric_set_to_missing": 0,
+          "originally_missing": 298,
+          "missing_after_cleaning": 305,
+          "observed_min": 1.0,
+          "observed_max": 14.0,
+          "out_of_range_values": [
+            1.0,
+            1.0,
+            1.0,
+            1.5,
+            14.0,
+            14.0,
+            14.0
+          ],
+          "values_at_range_boundary_kept": 2
+        },
+        "internet_usage": {
+          "plausible_range_inclusive": [
+            0,
+            12
+          ],
+          "below_range": 0,
+          "above_range": 6,
+          "values_set_to_missing": 6,
+          "non_numeric_set_to_missing": 0,
+          "originally_missing": 298,
+          "missing_after_cleaning": 304,
+          "observed_min": 0.2,
+          "observed_max": 21.5,
+          "out_of_range_values": [
+            12.3,
+            19.0,
+            19.3,
+            19.5,
+            21.0,
+            21.5
+          ],
+          "values_at_range_boundary_kept": 0
+        },
+        "assignments_completed": {
+          "plausible_range_inclusive": [
+            0,
+            20
+          ],
+          "below_range": 0,
+          "above_range": 0,
+          "values_set_to_missing": 0,
+          "non_numeric_set_to_missing": 0,
+          "originally_missing": 248,
+          "missing_after_cleaning": 248,
+          "observed_min": 0.0,
+          "observed_max": 20.0,
+          "out_of_range_values": [],
+          "values_at_range_boundary_kept": 637
+        },
+        "previous_score": {
+          "plausible_range_inclusive": [
+            0,
+            100
+          ],
+          "below_range": 0,
+          "above_range": 0,
+          "values_set_to_missing": 0,
+          "non_numeric_set_to_missing": 0,
+          "originally_missing": 348,
+          "missing_after_cleaning": 348,
+          "observed_min": 20.0,
+          "observed_max": 100.0,
+          "out_of_range_values": [],
+          "values_at_range_boundary_kept": 15
+        },
+        "exam_score": {
+          "plausible_range_inclusive": [
+            0,
+            100
+          ],
+          "below_range": 0,
+          "above_range": 0,
+          "values_set_to_missing": 0,
+          "non_numeric_set_to_missing": 0,
+          "originally_missing": 0,
+          "missing_after_cleaning": 0,
+          "observed_min": 0.0,
+          "observed_max": 100.0,
+          "out_of_range_values": [],
+          "values_at_range_boundary_kept": 17
+        }
+      },
+      "records_with_any_out_of_range_value": 21,
+      "values_set_to_missing_total": 21
+    }
+  },
+  "evaluation": {
+    "profile": "standard",
+    "protocol": {
+      "model_selection": "training rows only: repeated stratified CV, equal tuning budget per family",
+      "calibration_decision": "training rows only: cross-validated comparison, calibrators fitted inside training folds",
+      "threshold_selection": "training rows only: out-of-fold predictions of the final model",
+      "feature_group_check": "training rows only: repeated stratified CV",
+      "test_set": "scored once after every decision above was fixed; descriptive; never used for selection, calibration or thresholds",
+      "data": "synthetic-looking demo dataset of unverified origin; nothing here is real-world performance"
+    },
+    "real_world_validated": false
+  },
+  "variants": {
+    "full": {
+      "selected_model": "Logistic Regression",
+      "best_params": {
+        "C": 0.3
+      },
+      "features": [
+        "study_hours",
+        "attendance",
+        "sleep_hours",
+        "internet_usage",
+        "assignments_completed",
+        "previous_score",
+        "exam_score",
+        "extracurricular",
+        "branch"
+      ],
+      "baseline": {
+        "study_hours": 3.4,
+        "attendance": 75.6,
+        "sleep_hours": 6.8,
+        "internet_usage": 4.5,
+        "assignments_completed": 13.0,
+        "previous_score": 61.9,
+        "exam_score": 60.3,
+        "extracurricular": 0,
+        "branch": "CSE"
+      },
+      "calibration": {
+        "method": "none",
+        "fitted_on": "training rows only",
+        "rule": "adopt only if cross-validated log loss improves (corrected paired p < 0.05) and mean ECE falls"
+      },
+      "threshold": {
+        "value": 0.5,
+        "default": 0.5,
+        "kept_default": true,
+        "cost_neutral": true,
+        "criterion": "balanced accuracy on training out-of-fold predictions",
+        "rule": "keep 0.5 unless another threshold exceeds it by more than one standard error (paired, per fold)",
+        "selected_on": "training out-of-fold predictions only"
+      },
+      "metrics": {
+        "accuracy": 0.8336683417085428,
+        "balanced_accuracy": 0.8336564087689209,
+        "precision": 0.8271983640081799,
+        "recall": 0.8331616889804325,
+        "specificity": 0.8341511285574092,
+        "f1": 0.8301693175987686,
+        "roc_auc": 0.9243205056551677,
+        "average_precision": 0.9226101674666198,
+        "brier": 0.11212785375504004,
+        "log_loss": 0.3471566457463173,
+        "cv_roc_auc": 0.9158501709421953,
+        "cv_log_loss": 0.36540474891000685,
+        "train_accuracy": 0.8311557788944723,
+        "ece": 0.017164046244363986,
+        "brier_skill_score": 0.551227515913348,
+        "brier_prevalence_baseline": 0.24985456490997707,
+        "threshold": 0.5,
+        "evaluated_on": "held-out test rows of a synthetic demo dataset"
+      },
+      "metrics_ci95": {
+        "accuracy": [
+          0.8175879396984924,
+          0.8492462311557789
+        ],
+        "balanced_accuracy": [
+          0.8176615145245384,
+          0.84924816695953
+        ],
+        "precision": [
+          0.8035658248655111,
+          0.8514722405114372
+        ],
+        "recall": [
+          0.8101252540279198,
+          0.8555445348705776
+        ],
+        "specificity": [
+          0.8120734797843316,
+          0.8571428571428571
+        ],
+        "f1": [
+          0.812068883166094,
+          0.8476148740780728
+        ],
+        "roc_auc": [
+          0.913330445551977,
+          0.9348598433705269
+        ],
+        "average_precision": [
+          0.9095805919108875,
+          0.9349480175048811
+        ],
+        "brier": [
+          0.10409066637922917,
+          0.12040559632683447
+        ],
+        "log_loss": [
+          0.3256469244441931,
+          0.36877109583250933
+        ]
+      },
+      "confusion_matrix": [
+        [
+          850,
+          169
+        ],
+        [
+          162,
+          809
+        ]
+      ],
+      "comparison": [
+        {
+          "model": "Logistic Regression",
+          "space_size": 8,
+          "configs_evaluated": 8,
+          "cv_log_loss": 0.3654047489,
+          "cv_log_loss_fold_sd": 0.0091387548,
+          "cv_roc_auc": 0.9158501709,
+          "cv_roc_auc_std": 0.0045583598,
+          "cv_brier": 0.1175784009,
+          "cv_accuracy": 0.8289572864,
+          "cv_balanced_accuracy": 0.8288702813,
+          "cv_average_precision": 0.9173355818,
+          "tuning_spread_log_loss": 0.0348818218,
+          "selected": true,
+          "test_accuracy": 0.8336683417,
+          "test_balanced_accuracy": 0.8336564088,
+          "test_precision": 0.827198364,
+          "test_recall": 0.833161689,
+          "test_specificity": 0.8341511286,
+          "test_f1": 0.8301693176,
+          "test_roc_auc": 0.9243205057,
+          "test_average_precision": 0.9226101675,
+          "test_brier": 0.1121278538,
+          "test_log_loss": 0.3471566457,
+          "test_roc_auc_ci_low": 0.9133304456,
+          "test_roc_auc_ci_high": 0.9348598434,
+          "test_accuracy_ci_low": 0.8175879397,
+          "test_accuracy_ci_high": 0.8492462312
+        },
+        {
+          "model": "Gradient Boosting",
+          "space_size": 54,
+          "configs_evaluated": 8,
+          "cv_log_loss": 0.3716534443,
+          "cv_log_loss_fold_sd": 0.0101929853,
+          "cv_roc_auc": 0.9139597792,
+          "cv_roc_auc_std": 0.0053579789,
+          "cv_brier": 0.1188336511,
+          "cv_accuracy": 0.8288944724,
+          "cv_balanced_accuracy": 0.828706919,
+          "cv_average_precision": 0.9155341755,
+          "tuning_spread_log_loss": 0.0249381069,
+          "selected": false,
+          "test_accuracy": 0.8271356784,
+          "test_balanced_accuracy": 0.8269865349,
+          "test_precision": 0.8241985522,
+          "test_recall": 0.8208032956,
+          "test_specificity": 0.8331697743,
+          "test_f1": 0.82249742,
+          "test_roc_auc": 0.9221015939,
+          "test_average_precision": 0.9202550839,
+          "test_brier": 0.1139894224,
+          "test_log_loss": 0.3560397791,
+          "test_roc_auc_ci_low": 0.9109807857,
+          "test_roc_auc_ci_high": 0.9324844897,
+          "test_accuracy_ci_low": 0.810540201,
+          "test_accuracy_ci_high": 0.8427135678
+        },
+        {
+          "model": "Random Forest",
+          "space_size": 40,
+          "configs_evaluated": 8,
+          "cv_log_loss": 0.3804355618,
+          "cv_log_loss_fold_sd": 0.0109812716,
+          "cv_roc_auc": 0.9093693694,
+          "cv_roc_auc_std": 0.0060309006,
+          "cv_brier": 0.1224017544,
+          "cv_accuracy": 0.824120603,
+          "cv_balanced_accuracy": 0.8239303282,
+          "cv_average_precision": 0.910395501,
+          "tuning_spread_log_loss": 0.0187471424,
+          "selected": false,
+          "test_accuracy": 0.8231155779,
+          "test_balanced_accuracy": 0.8229883501,
+          "test_precision": 0.8194014448,
+          "test_recall": 0.8177136972,
+          "test_specificity": 0.8282630029,
+          "test_f1": 0.818556701,
+          "test_roc_auc": 0.9161695044,
+          "test_average_precision": 0.9140124608,
+          "test_brier": 0.118529166,
+          "test_log_loss": 0.3692091735,
+          "test_roc_auc_ci_low": 0.9041440595,
+          "test_roc_auc_ci_high": 0.927213294,
+          "test_accuracy_ci_low": 0.8060301508,
+          "test_accuracy_ci_high": 0.8386934673
+        },
+        {
+          "model": "Decision Tree",
+          "space_size": 60,
+          "configs_evaluated": 8,
+          "cv_log_loss": 0.4132709473,
+          "cv_log_loss_fold_sd": 0.0221440668,
+          "cv_roc_auc": 0.8946752888,
+          "cv_roc_auc_std": 0.0080546322,
+          "cv_brier": 0.1310853516,
+          "cv_accuracy": 0.8136306533,
+          "cv_balanced_accuracy": 0.8133788916,
+          "cv_average_precision": 0.8859521509,
+          "tuning_spread_log_loss": 0.226844824,
+          "selected": false,
+          "test_accuracy": 0.824120603,
+          "test_balanced_accuracy": 0.8238726807,
+          "test_precision": 0.8237747654,
+          "test_recall": 0.8135942327,
+          "test_specificity": 0.8341511286,
+          "test_f1": 0.8186528497,
+          "test_roc_auc": 0.9062624754,
+          "test_average_precision": 0.895320802,
+          "test_brier": 0.1238737623,
+          "test_log_loss": 0.3864693128,
+          "test_roc_auc_ci_low": 0.8935538928,
+          "test_roc_auc_ci_high": 0.9183751603,
+          "test_accuracy_ci_low": 0.8065326633,
+          "test_accuracy_ci_high": 0.840201005
+        }
+      ],
+      "importance": [
+        {
+          "feature": "exam_score",
+          "importance": 0.1260337824385087
+        },
+        {
+          "feature": "extracurricular",
+          "importance": 0.03827301861945385
+        },
+        {
+          "feature": "assignments_completed",
+          "importance": 0.032903565519799394
+        },
+        {
+          "feature": "previous_score",
+          "importance": 0.029334609464459482
+        },
+        {
+          "feature": "branch",
+          "importance": 0.012367388314102067
+        },
+        {
+          "feature": "attendance",
+          "importance": 3.587855462987566e-05
+        },
+        {
+          "feature": "internet_usage",
+          "importance": -2.0213270216506984e-07
+        },
+        {
+          "feature": "study_hours",
+          "importance": -4.34585309604385e-06
+        },
+        {
+          "feature": "sleep_hours",
+          "importance": -5.7001422003566395e-05
+        }
+      ],
+      "input_reference": {
+        "method": "squared_mahalanobis_distance",
+        "features": [
+          "study_hours",
+          "attendance",
+          "sleep_hours",
+          "internet_usage",
+          "assignments_completed",
+          "previous_score",
+          "exam_score"
+        ],
+        "mean": [
+          3.4807557519427093,
+          75.82038701813194,
+          6.806460460155417,
+          4.483513637056224,
+          12.835745847935396,
+          61.71141246381228,
+          60.53154045406065
+        ],
+        "inverse_covariance": [
+          [
+            0.9383048917914981,
+            -0.04027833071995086,
+            0.09940844511898256,
+            -0.0019580754545329066,
+            0.0837189287857388,
+            0.03591982557152049,
+            -0.09215224900148798
+          ],
+          [
+            -0.04027833071995115,
+            0.022054706335681025,
+            0.006850956952372523,
+            -0.00601247984409379,
+            -0.017792007882777815,
+            -0.0006665311620943978,
+            -0.005604705245050489
+          ],
+          [
+            0.09940844511898032,
+            0.006850956952372682,
+            0.8663968159166598,
+            -0.03339363848148764,
+            0.03561380668275728,
+            0.014070408924297645,
+            -0.035915727592586696
+          ],
+          [
+            -0.0019580754545332904,
+            -0.0060124798440937665,
+            -0.03339363848148753,
+            0.4808561495253996,
+            -0.013065696107891897,
+            -0.007544858345183694,
+            0.03947658976972986
+          ],
+          [
+            0.08371892878573961,
+            -0.017792007882777863,
+            0.03561380668275742,
+            -0.013065696107891933,
+            0.17938255038274248,
+            -0.007490725256064044,
+            -0.03231884912132881
+          ],
+          [
+            0.03591982557152056,
+            -0.0006665311620943899,
+            0.014070408924297503,
+            -0.007544858345183658,
+            -0.007490725256064061,
+            0.01841866510832649,
+            -0.014534994792106397
+          ],
+          [
+            -0.09215224900148788,
+            -0.005604705245050509,
+            -0.03591572759258665,
+            0.03947658976972983,
+            -0.03231884912132875,
+            -0.01453499479210638,
+            0.035444734823105395
+          ]
+        ],
+        "chi_square_quantile": 0.999,
+        "squared_distance_threshold": 24.321886347856854,
+        "training_rows_used": 6563,
+        "training_flag_rate": 0.0007618467164406522,
+        "note": "Simple distance heuristic against the synthetic training rows. It is not a validated out-of-distribution detector and not a reliability or confidence score.",
+        "daily_hours_total_max_in_training": 23.0
+      },
+      "fairness": {
+        "report_file": "models/fairness_report.json",
+        "document": "docs/FAIRNESS_AUDIT.md",
+        "gender_is_model_input": false,
+        "evidence": "synthetic demo data; not real-world fairness"
+      },
+      "evaluation": {
+        "profile": "standard",
+        "report_file": "models/evaluation_report.json"
+      }
+    },
+    "early": {
+      "selected_model": "Logistic Regression",
+      "best_params": {
+        "C": 0.3
+      },
+      "features": [
+        "study_hours",
+        "attendance",
+        "sleep_hours",
+        "internet_usage",
+        "assignments_completed",
+        "previous_score",
+        "extracurricular",
+        "branch"
+      ],
+      "baseline": {
+        "study_hours": 3.4,
+        "attendance": 75.6,
+        "sleep_hours": 6.8,
+        "internet_usage": 4.5,
+        "assignments_completed": 13.0,
+        "previous_score": 61.9,
+        "extracurricular": 0,
+        "branch": "CSE"
+      },
+      "calibration": {
+        "method": "none",
+        "fitted_on": "training rows only",
+        "rule": "adopt only if cross-validated log loss improves (corrected paired p < 0.05) and mean ECE falls"
+      },
+      "threshold": {
+        "value": 0.5,
+        "default": 0.5,
+        "kept_default": true,
+        "cost_neutral": true,
+        "criterion": "balanced accuracy on training out-of-fold predictions",
+        "rule": "keep 0.5 unless another threshold exceeds it by more than one standard error (paired, per fold)",
+        "selected_on": "training out-of-fold predictions only"
+      },
+      "metrics": {
+        "accuracy": 0.8241206030150754,
+        "balanced_accuracy": 0.8241637517446578,
+        "precision": 0.8158697863682605,
+        "recall": 0.8259526261585994,
+        "specificity": 0.8223748773307163,
+        "f1": 0.8208802456499489,
+        "roc_auc": 0.9139622153339889,
+        "average_precision": 0.912268527524825,
+        "brier": 0.11971948249600033,
+        "log_loss": 0.36814014077433566,
+        "cv_roc_auc": 0.9071693077828048,
+        "cv_log_loss": 0.38272392101930836,
+        "train_accuracy": 0.8183417085427136,
+        "ece": 0.012584194872151922,
+        "brier_skill_score": 0.5208433252394832,
+        "brier_prevalence_baseline": 0.24985456490997707,
+        "threshold": 0.5,
+        "evaluated_on": "held-out test rows of a synthetic demo dataset"
+      },
+      "metrics_ci95": {
+        "accuracy": [
+          0.8065326633165829,
+          0.8396984924623115
+        ],
+        "balanced_accuracy": [
+          0.8065292517446421,
+          0.8398980232349805
+        ],
+        "precision": [
+          0.7917980263690042,
+          0.8400432268239967
+        ],
+        "recall": [
+          0.8019826939954656,
+          0.8491524444142245
+        ],
+        "specificity": [
+          0.799208128875195,
+          0.8457068883384146
+        ],
+        "f1": [
+          0.8014703961521912,
+          0.8386462290944756
+        ],
+        "roc_auc": [
+          0.9018612346398363,
+          0.924900648389999
+        ],
+        "average_precision": [
+          0.8982012112997755,
+          0.9254198792892195
+        ],
+        "brier": [
+          0.11155534175995035,
+          0.12836406074790332
+        ],
+        "log_loss": [
+          0.34728387710022046,
+          0.3904097553910703
+        ]
+      },
+      "confusion_matrix": [
+        [
+          838,
+          181
+        ],
+        [
+          169,
+          802
+        ]
+      ],
+      "comparison": [
+        {
+          "model": "Logistic Regression",
+          "space_size": 8,
+          "configs_evaluated": 8,
+          "cv_log_loss": 0.382723921,
+          "cv_log_loss_fold_sd": 0.0108767585,
+          "cv_roc_auc": 0.9071693078,
+          "cv_roc_auc_std": 0.0054723815,
+          "cv_brier": 0.1239113788,
+          "cv_accuracy": 0.8179020101,
+          "cv_balanced_accuracy": 0.8177696978,
+          "cv_average_precision": 0.9082908413,
+          "tuning_spread_log_loss": 0.0328764748,
+          "selected": true,
+          "test_accuracy": 0.824120603,
+          "test_balanced_accuracy": 0.8241637517,
+          "test_precision": 0.8158697864,
+          "test_recall": 0.8259526262,
+          "test_specificity": 0.8223748773,
+          "test_f1": 0.8208802456,
+          "test_roc_auc": 0.9139622153,
+          "test_average_precision": 0.9122685275,
+          "test_brier": 0.1197194825,
+          "test_log_loss": 0.3681401408,
+          "test_roc_auc_ci_low": 0.9018612346,
+          "test_roc_auc_ci_high": 0.9249006484,
+          "test_accuracy_ci_low": 0.8065326633,
+          "test_accuracy_ci_high": 0.8396984925
+        },
+        {
+          "model": "Gradient Boosting",
+          "space_size": 54,
+          "configs_evaluated": 8,
+          "cv_log_loss": 0.3913779327,
+          "cv_log_loss_fold_sd": 0.0109421055,
+          "cv_roc_auc": 0.9041679892,
+          "cv_roc_auc_std": 0.0061960718,
+          "cv_brier": 0.1258913137,
+          "cv_accuracy": 0.8195979899,
+          "cv_balanced_accuracy": 0.8193901351,
+          "cv_average_precision": 0.9049191192,
+          "tuning_spread_log_loss": 0.0234866492,
+          "selected": false,
+          "test_accuracy": 0.816080402,
+          "test_balanced_accuracy": 0.8159975906,
+          "test_precision": 0.8108941418,
+          "test_recall": 0.8125643666,
+          "test_specificity": 0.8194308145,
+          "test_f1": 0.8117283951,
+          "test_roc_auc": 0.9107776146,
+          "test_average_precision": 0.9093833173,
+          "test_brier": 0.122290703,
+          "test_log_loss": 0.3797517055,
+          "test_roc_auc_ci_low": 0.8981938121,
+          "test_roc_auc_ci_high": 0.9218112455,
+          "test_accuracy_ci_low": 0.7979899497,
+          "test_accuracy_ci_high": 0.832160804
+        },
+        {
+          "model": "Random Forest",
+          "space_size": 40,
+          "configs_evaluated": 8,
+          "cv_log_loss": 0.3992724798,
+          "cv_log_loss_fold_sd": 0.0106395854,
+          "cv_roc_auc": 0.9004151566,
+          "cv_roc_auc_std": 0.0065488729,
+          "cv_brier": 0.1288161049,
+          "cv_accuracy": 0.813379397,
+          "cv_balanced_accuracy": 0.8131274921,
+          "cv_average_precision": 0.9002563697,
+          "tuning_spread_log_loss": 0.0244892669,
+          "selected": false,
+          "test_accuracy": 0.8135678392,
+          "test_balanced_accuracy": 0.8133986694,
+          "test_precision": 0.8105590062,
+          "test_recall": 0.8063851699,
+          "test_specificity": 0.8204121688,
+          "test_f1": 0.8084667011,
+          "test_roc_auc": 0.9064863373,
+          "test_average_precision": 0.9049993965,
+          "test_brier": 0.1255829882,
+          "test_log_loss": 0.3888979815,
+          "test_roc_auc_ci_low": 0.8937693678,
+          "test_roc_auc_ci_high": 0.9184283816,
+          "test_accuracy_ci_low": 0.7954773869,
+          "test_accuracy_ci_high": 0.8301507538
+        },
+        {
+          "model": "Decision Tree",
+          "space_size": 60,
+          "configs_evaluated": 8,
+          "cv_log_loss": 0.4430624827,
+          "cv_log_loss_fold_sd": 0.0281753966,
+          "cv_roc_auc": 0.8775952026,
+          "cv_roc_auc_std": 0.0087952326,
+          "cv_brier": 0.1412763096,
+          "cv_accuracy": 0.7969849246,
+          "cv_balanced_accuracy": 0.7968211858,
+          "cv_average_precision": 0.8677123812,
+          "tuning_spread_log_loss": 0.2094823542,
+          "selected": false,
+          "test_accuracy": 0.8025125628,
+          "test_balanced_accuracy": 0.8025795165,
+          "test_precision": 0.7931034483,
+          "test_recall": 0.8053553038,
+          "test_specificity": 0.7998037291,
+          "test_f1": 0.7991824221,
+          "test_roc_auc": 0.8825012709,
+          "test_average_precision": 0.8644513884,
+          "test_brier": 0.1384473382,
+          "test_log_loss": 0.4398150878,
+          "test_roc_auc_ci_low": 0.8672996393,
+          "test_roc_auc_ci_high": 0.8962205761,
+          "test_accuracy_ci_low": 0.7844095477,
+          "test_accuracy_ci_high": 0.8195979899
+        }
+      ],
+      "importance": [
+        {
+          "feature": "previous_score",
+          "importance": 0.0989035311572399
+        },
+        {
+          "feature": "assignments_completed",
+          "importance": 0.08293666474977478
+        },
+        {
+          "feature": "extracurricular",
+          "importance": 0.03930854445251841
+        },
+        {
+          "feature": "branch",
+          "importance": 0.012328477768939994
+        },
+        {
+          "feature": "study_hours",
+          "importance": 0.010238021363405191
+        },
+        {
+          "feature": "attendance",
+          "importance": 0.0018791266654470174
+        },
+        {
+          "feature": "internet_usage",
+          "importance": 0.0016073592474194266
+        },
+        {
+          "feature": "sleep_hours",
+          "importance": 0.001411593725396576
+        }
+      ],
+      "input_reference": {
+        "method": "squared_mahalanobis_distance",
+        "features": [
+          "study_hours",
+          "attendance",
+          "sleep_hours",
+          "internet_usage",
+          "assignments_completed",
+          "previous_score"
+        ],
+        "mean": [
+          3.4807557519427093,
+          75.82038701813194,
+          6.806460460155417,
+          4.483513637056224,
+          12.835745847935396,
+          61.71141246381228
+        ],
+        "inverse_covariance": [
+          [
+            0.6987196039225497,
+            -0.05484992212554273,
+            0.006031668886923818,
+            0.10067653440628889,
+            -0.000306375579883039,
+            -0.0018694953530750517
+          ],
+          [
+            -0.05484992212554267,
+            0.021168461282906066,
+            0.0011717758885957281,
+            0.0002297632095877388,
+            -0.02290243187348656,
+            -0.0029648799000568963
+          ],
+          [
+            0.006031668886924717,
+            0.0011717758885956674,
+            0.8300038369610371,
+            0.006607519702651505,
+            0.002865501837466479,
+            -0.0006577281634331046
+          ],
+          [
+            0.10067653440628911,
+            0.00022976320958773087,
+            0.006607519702651609,
+            0.4368890794478529,
+            0.02292943701864552,
+            0.008643498813553007
+          ],
+          [
+            -0.0003063755798830265,
+            -0.02290243187348657,
+            0.002865501837466376,
+            0.02292943701864557,
+            0.1499139138210625,
+            -0.020743872895898175
+          ],
+          [
+            -0.0018694953530750387,
+            -0.0029648799000568924,
+            -0.0006577281634330463,
+            0.008643498813553035,
+            -0.02074387289589818,
+            0.012458229103912031
+          ]
+        ],
+        "chi_square_quantile": 0.999,
+        "squared_distance_threshold": 22.457744484825323,
+        "training_rows_used": 6563,
+        "training_flag_rate": 0.00015236934328813042,
+        "note": "Simple distance heuristic against the synthetic training rows. It is not a validated out-of-distribution detector and not a reliability or confidence score.",
+        "daily_hours_total_max_in_training": 23.0
+      },
+      "fairness": {
+        "report_file": "models/fairness_report.json",
+        "document": "docs/FAIRNESS_AUDIT.md",
+        "gender_is_model_input": false,
+        "evidence": "synthetic demo data; not real-world fairness"
+      },
+      "evaluation": {
+        "profile": "standard",
+        "report_file": "models/evaluation_report.json"
+      }
+    }
+  }
+}

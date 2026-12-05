@@ -1,0 +1,7 @@
+# Only for re-running Placement_Analysis.ipynb. Direct dependencies are pinned; the notebook
+# environment's transitive packages are NOT locked (constraints.txt covers serving, training and tests).
+-r requirements-train.txt
+seaborn==0.13.2
+jupyterlab>=4.0,<5.0
+ipykernel
+nbconvert

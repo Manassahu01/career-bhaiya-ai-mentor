@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T18:51:56.459Z",
+  "title": "Design System: Career Bhaiya",
+  "extensions": {
+    "colorMeta": {
+      "terracotta": {
+        "role": "primary",
+        "displayName": "terracotta",
+        "canonical": "#dc7957",
+        "tonalRamp": [
+          "oklch(15% 0.132 39.5)",
+          "oklch(26% 0.132 39.5)",
+          "oklch(38% 0.132 39.5)",
+          "oklch(49% 0.132 39.5)",
+          "oklch(61% 0.132 39.5)",
+          "oklch(72% 0.132 39.5)",
+          "oklch(84% 0.132 39.5)",
+          "oklch(95% 0.132 39.5)"
+        ]
+      },
+      "terracotta-hover": {
+        "role": "primary",
+        "displayName": "terracotta hover",
+        "canonical": "#cf6846",
+        "tonalRamp": [
+          "oklch(15% 0.139 38.8)",
+          "oklch(26% 0.139 38.8)",
+          "oklch(38% 0.139 38.8)",
+          "oklch(49% 0.139 38.8)",
+          "oklch(61% 0.139 38.8)",
+          "oklch(72% 0.139 38.8)",
+          "oklch(84% 0.139 38.8)",
+          "oklch(95% 0.139 38.8)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "paper",
+        "canonical": "#f8f7f3",
+        "tonalRamp": [
+          "oklch(15% 0.005 95.1)",
+          "oklch(26% 0.005 95.1)",
+          "oklch(38% 0.005 95.1)",
+          "oklch(49% 0.005 95.1)",
+          "oklch(61% 0.005 95.1)",
+          "oklch(72% 0.005 95.1)",
+          "oklch(84% 0.005 95.1)",
+          "oklch(95% 0.005 95.1)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(49% 0.000 89.9)",
+          "oklch(61% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink",
+        "canonical": "#171717",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(49% 0.000 89.9)",
+          "oklch(61% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted",
+        "canonical": "#646158",
+        "tonalRamp": [
+          "oklch(15% 0.015 91.6)",
+          "oklch(26% 0.015 91.6)",
+          "oklch(38% 0.015 91.6)",
+          "oklch(49% 0.015 91.6)",
+          "oklch(61% 0.015 91.6)",
+          "oklch(72% 0.015 91.6)",
+          "oklch(84% 0.015 91.6)",
+          "oklch(95% 0.015 91.6)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "rule",
+        "canonical": "#e2ddd2",
+        "tonalRamp": [
+          "oklch(15% 0.016 86.4)",
+          "oklch(26% 0.016 86.4)",
+          "oklch(38% 0.016 86.4)",
+          "oklch(49% 0.016 86.4)",
+          "oklch(61% 0.016 86.4)",
+          "oklch(72% 0.016 86.4)",
+          "oklch(84% 0.016 86.4)",
+          "oklch(95% 0.016 86.4)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "rail",
+        "canonical": "#232422",
+        "tonalRamp": [
+          "oklch(15% 0.004 128.6)",
+          "oklch(26% 0.004 128.6)",
+          "oklch(38% 0.004 128.6)",
+          "oklch(49% 0.004 128.6)",
+          "oklch(61% 0.004 128.6)",
+          "oklch(72% 0.004 128.6)",
+          "oklch(84% 0.004 128.6)",
+          "oklch(95% 0.004 128.6)"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "dark paper",
+        "canonical": "#191918",
+        "tonalRamp": [
+          "oklch(15% 0.002 106.6)",
+          "oklch(26% 0.002 106.6)",
+          "oklch(38% 0.002 106.6)",
+          "oklch(49% 0.002 106.6)",
+          "oklch(61% 0.002 106.6)",
+          "oklch(72% 0.002 106.6)",
+          "oklch(84% 0.002 106.6)",
+          "oklch(95% 0.002 106.6)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "dark surface",
+        "canonical": "#232321",
+        "tonalRamp": [
+          "oklch(15% 0.004 106.7)",
+          "oklch(26% 0.004 106.7)",
+          "oklch(38% 0.004 106.7)",
+          "oklch(49% 0.004 106.7)",
+          "oklch(61% 0.004 106.7)",
+          "oklch(72% 0.004 106.7)",
+          "oklch(84% 0.004 106.7)",
+          "oklch(95% 0.004 106.7)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "dark ink",
+        "canonical": "#f4f0e8",
+        "tonalRamp": [
+          "oklch(15% 0.011 84.6)",
+          "oklch(26% 0.011 84.6)",
+          "oklch(38% 0.011 84.6)",
+          "oklch(49% 0.011 84.6)",
+          "oklch(61% 0.011 84.6)",
+          "oklch(72% 0.011 84.6)",
+          "oklch(84% 0.011 84.6)",
+          "oklch(95% 0.011 84.6)"
+        ]
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "dark accent",
+        "canonical": "#ed9978",
+        "tonalRamp": [
+          "oklch(15% 0.111 42.2)",
+          "oklch(26% 0.111 42.2)",
+          "oklch(38% 0.111 42.2)",
+          "oklch(49% 0.111 42.2)",
+          "oklch(61% 0.111 42.2)",
+          "oklch(72% 0.111 42.2)",
+          "oklch(84% 0.111 42.2)",
+          "oklch(95% 0.111 42.2)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "display",
+        "purpose": "Overview cover"
+      },
+      "headline": {
+        "displayName": "headline",
+        "purpose": "Route headings"
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Labels and instructions"
+      },
+      "code": {
+        "displayName": "code",
+        "purpose": "Code and structured output"
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating",
+        "value": "0 2px 4px rgba(23, 23, 23, 0.05), 0 18px 36px -14px rgba(23, 23, 23, 0.16)",
+        "purpose": "Floating overlays"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Interactive transitions"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow desk",
+        "value": "680px"
+      },
+      {
+        "name": "compact cover",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Save profile",
+      "html": "<button class=\"ds-button-primary\">Save profile</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 1rem;border:1px solid transparent;border-radius:8px;font:600 .9375rem/1 var(--font-body,sans-serif);cursor:pointer;background:var(--accent,#dc7957);color:var(--on-accent,#171717);}.ds-button-primary:hover{background:var(--accent-hover,#cf6846);}.ds-button-primary:focus-visible{outline:2px solid var(--focus,#171717);outline-offset:2px;}.ds-button-primary:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Read guide",
+      "html": "<button class=\"ds-button-secondary\">Read guide</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 1rem;border:1px solid transparent;border-radius:8px;font:600 .9375rem/1 var(--font-body,sans-serif);cursor:pointer;background:var(--surface,white);color:var(--text,#171717);border-color:var(--border-strong,#c9c2b2);}.ds-button-secondary:hover{background:var(--surface-2,#f0ede7);}.ds-button-secondary:focus-visible{outline:2px solid var(--focus,#171717);outline-offset:2px;}.ds-button-secondary:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Quiet action",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Copy",
+      "html": "<button class=\"ds-button-quiet\">Copy</button>",
+      "css": ".ds-button-quiet{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 1rem;border:1px solid transparent;border-radius:8px;font:600 .9375rem/1 var(--font-body,sans-serif);cursor:pointer;background:transparent;color:var(--text-2,#343434);}.ds-button-quiet:hover{background:var(--surface-3,#e8e3da);}.ds-button-quiet:focus-visible{outline:2px solid var(--focus,#171717);outline-offset:2px;}.ds-button-quiet:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Navigation item",
+      "kind": "nav",
+      "refersTo": "sidebar-link",
+      "description": "Learning roadmap",
+      "html": "<button class=\"ds-sidebar-link\">Learning roadmap</button>",
+      "css": ".ds-sidebar-link{border:none;border-left:2px solid #eb9976;border-radius:5px;padding:11px 10px;background:#44352d;color:#ffd2bd;font:.84rem var(--font-body,sans-serif);cursor:pointer;}.ds-sidebar-link:hover{background:#333430;}.ds-sidebar-link:focus-visible{outline:2px solid var(--focus,#171717);outline-offset:2px;}.ds-sidebar-link:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Selected filter",
+      "kind": "chip",
+      "refersTo": "selected-filter",
+      "description": "All",
+      "html": "<button class=\"ds-selected-filter\">All</button>",
+      "css": ".ds-selected-filter{min-height:36px;border:1px solid var(--text,#171717);border-radius:6px;background:var(--text,#171717);color:var(--bg,#f8f7f3);padding:0 12px;cursor:pointer;}.ds-selected-filter:hover{opacity:.9;}.ds-selected-filter:focus-visible{outline:2px solid var(--focus,#171717);outline-offset:2px;}.ds-selected-filter:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Guide panel",
+      "kind": "card",
+      "refersTo": "guide-panel",
+      "description": "Career guides",
+      "html": "<article class=\"ds-guide-panel\">Career guides</article>",
+      "css": ".ds-guide-panel{border:1px solid var(--border,#e2ddd2);border-top:3px solid var(--border-strong,#c9c2b2);border-radius:8px;background:var(--surface,white);color:var(--text,#171717);padding:1rem;font:500 1.45rem var(--font-editorial,Georgia,serif);}.ds-guide-panel:hover{border-color:var(--border-strong,#c9c2b2);}.ds-guide-panel:focus-visible{outline:2px solid var(--focus,#171717);outline-offset:2px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Midnight Editorial",
+    "overview": "A charcoal navigation rail frames a warm reading surface. The overview pairs a photographic mountain ridge with a short invitation to choose the next step. Inside the workspace, type, horizontal rules, and task controls carry the hierarchy.",
+    "keyCharacteristics": [
+      "Serif headings and compact sans-serif controls",
+      "A warm terracotta accent and a dark navigation rail",
+      "Flat surfaces with fine borders"
+    ],
+    "rules": [
+      {
+        "name": "Reading order",
+        "body": "Place the current task and its progress above controls for creating additional work.",
+        "section": "layout"
+      },
+      {
+        "name": "Type roles",
+        "body": "Use the serif for editorial headings and DM Sans for instructions, forms, and navigation.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Give every task a visible next action.",
+      "Keep cover copy clear of the mountain ridge at narrow widths."
+    ],
+    "donts": [
+      "Avoid repeating the route name above its heading.",
+      "Avoid showing progress before the underlying task reports it."
+    ]
+  }
+}
