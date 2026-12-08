@@ -134,29 +134,42 @@ def is_permanent_quota_exhaustion(exc: Exception) -> bool:
     )
 
 
+POLICY_MESSAGE_MARKERS = ("policy", "safety", "content_filter", "prohibited", "refused", "moderation")
+POLICY_STATUS_MARKERS = ("SAFETY", "PROHIBITED_CONTENT", "RECITATION")
+
+
 def is_policy_refusal_exception(exc: Exception) -> bool:
-    """Return True when an error represents unsafe content / policy refusal / client validation rejection."""
+    """Return True only for genuine safety/policy refusals or our own input validation rejections.
+
+    Generic provider ``400``/``INVALID_ARGUMENT`` responses are deliberately excluded: Gemini returns
+    them intermittently for ordinary prompts, and the other provider can usually answer the same request.
+    """
     if isinstance(exc, CareerAssistantError):
-        return exc.code in {"invalid_input", "invalid_request", "policy_refusal"}
+        return exc.code in {"invalid_input", "policy_refusal"} or (exc.code == "invalid_request" and not exc.allow_failover)
     base_exc = unwrap_provider_exception(exc)
+    status_label = str(getattr(base_exc, "status", "") or "").upper()
+    raw_msg = str(base_exc).lower()
+    if any(marker in raw_msg for marker in POLICY_MESSAGE_MARKERS):
+        return True
+    return any(marker in status_label for marker in POLICY_STATUS_MARKERS)
+
+
+def is_provider_request_rejection(exc: Exception) -> bool:
+    """Return True when one provider rejected the request without a policy reason (eligible for failover)."""
+    base_exc = unwrap_provider_exception(exc)
+    if isinstance(base_exc, CareerAssistantError) or is_policy_refusal_exception(base_exc):
+        return False
     if isinstance(base_exc, (ValueError, TypeError)):
         return True
 
     status_code = extract_provider_status_code(base_exc)
     status_label = str(getattr(base_exc, "status", "") or "").upper()
     raw_msg = str(base_exc).lower()
-
-    if any(marker in raw_msg for marker in ("policy", "safety", "content_filter", "prohibited", "refused", "moderation")):
-        return True
-    if any(marker in status_label for marker in ("SAFETY", "PROHIBITED_CONTENT", "RECITATION")):
-        return True
-    if (
+    return (
         (isinstance(base_exc, GROQ_BAD_REQUEST_ERRORS) or status_code in (400, 422) or "INVALID_ARGUMENT" in status_label)
         and not _is_auth_message(raw_msg, status_label, status_code)
         and not is_model_unavailable_for_fallback(base_exc)
-    ):
-        return True
-    return False
+    )
 
 
 def is_model_unavailable_for_fallback(exc: Exception) -> bool:
@@ -331,14 +344,11 @@ def classify_provider_exception(
         )
 
     if is_policy_refusal_exception(base_exc):
-        is_policy = any(m in raw_msg for m in ("policy", "safety", "content_filter", "prohibited", "refused", "moderation"))
         return CareerAssistantError(
-            code="policy_refusal" if is_policy else "invalid_request",
+            code="policy_refusal",
             message=(
                 "That request could not be processed under safety or content guidelines. "
                 "Please rephrase your academic or career question safely."
-                if is_policy
-                else "That request could not be processed right now. Please simplify your question and try again."
             ),
             status_code=400,
             provider=provider,
@@ -347,7 +357,21 @@ def classify_provider_exception(
             retryable=False,
             allow_failover=False,
             marks_unhealthy=False,
-            error_category="policy_refusal" if is_policy else "invalid_request",
+            error_category="policy_refusal",
+        )
+
+    if is_provider_request_rejection(base_exc):
+        return CareerAssistantError(
+            code="invalid_request",
+            message="That request could not be processed right now. Please simplify your question and try again.",
+            status_code=400,
+            provider=provider,
+            provider_status=status_code or 400,
+            stage="api_communication",
+            retryable=False,
+            allow_failover=True,
+            marks_unhealthy=False,
+            error_category="invalid_request",
         )
 
     if isinstance(base_exc, (genai_errors.APIError, *GROQ_SERVER_ERRORS)) or status_code is not None:
@@ -436,7 +460,7 @@ def summarize_combined_failure(errors: list[CareerAssistantError]) -> CareerAssi
             error_category="all_providers_auth_invalid",
         )
 
-    if codes == {"model_not_available"}:
+    if codes in ({"model_not_available"}, {"invalid_request"}):
         return errors[-1]
 
     return CareerAssistantError(
@@ -460,6 +484,7 @@ __all__ = [
     "is_model_unavailable_for_fallback",
     "is_permanent_quota_exhaustion",
     "is_policy_refusal_exception",
+    "is_provider_request_rejection",
     "is_retryable_exception",
     "summarize_combined_failure",
     "unwrap_provider_exception",

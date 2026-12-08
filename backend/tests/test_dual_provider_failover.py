@@ -349,6 +349,52 @@ def test_policy_or_invalid_request_never_triggers_groq_failover():
     assert len(groq_mock.completions.calls) == 0
 
 
+def test_generic_gemini_400_fails_over_to_groq_without_marking_unhealthy():
+    def invalid_argument(**_):
+        raise genai_errors.ClientError(
+            400,
+            {"error": {"message": "Request contains an invalid argument.", "status": "INVALID_ARGUMENT"}},
+        )
+
+    client, gem, groq_mock = build_dual_service(gemini_handler=invalid_argument, max_retries=2)
+    res = client.post("/api/chat", json={"message": "How do I start learning data science?", "history": []})
+    assert res.status_code == 200
+    assert res.json()["reply"] == "Groq fallback reply"
+    assert len(gem.models.calls) == 1  # A 400 is not retried on the same provider
+    assert len(groq_mock.completions.calls) == 1
+
+    diag = client.get("/api/internal/mentor-diagnostics").json()
+    assert diag["providers"]["gemini"]["state"] == "ready"
+
+
+def test_generic_400_from_both_providers_returns_invalid_request():
+    def gem_bad(**_):
+        raise genai_errors.ClientError(400, {"error": {"message": "Bad request", "status": "INVALID_ARGUMENT"}})
+
+    def groq_bad(**_):
+        raise groq_sdk.BadRequestError("Bad request", response=_httpx_response(400), body=None)
+
+    client, gem, groq_mock = build_dual_service(gemini_handler=gem_bad, groq_handler=groq_bad, max_retries=1)
+    res = client.post("/api/chat", json={"message": "How do I start learning data science?", "history": []})
+    assert res.status_code == 400
+    assert res.json()["error"]["code"] == "invalid_request"
+    assert len(gem.models.calls) == 1
+    assert len(groq_mock.completions.calls) == 1
+
+
+def test_reply_blank_line_runs_are_collapsed():
+    from app.mentor.pipeline import normalize_reply_spacing
+
+    raw = "Become a Data Analyst.\n\n\nSecondly, learn SQL.\n\u200b\n \n\nThirdly.\n\n```py\na = 1\n\n\nb = 2\n```"
+    assert normalize_reply_spacing(raw) == (
+        "Become a Data Analyst.\n\nSecondly, learn SQL.\n\nThirdly.\n\n```py\na = 1\n\n\nb = 2\n```"
+    )
+
+    client, _, _ = build_dual_service(gemini_handler=lambda **_: make_gemini_response("One.\n\n\n\nTwo."))
+    res = client.post("/api/chat", json={"message": "How do I start learning data science?", "history": []})
+    assert res.json()["reply"] == "One.\n\nTwo."
+
+
 def test_gemini_invalid_auth_marks_unhealthy_and_fails_over_to_groq(caplog):
     def bad_gem_key(**_):
         raise genai_errors.ClientError(401, {"error": {"message": f"Invalid key {FAKE_GEMINI_KEY}", "status": "UNAUTHENTICATED"}})

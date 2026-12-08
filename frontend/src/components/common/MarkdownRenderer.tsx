@@ -3,7 +3,7 @@ import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { MentorSourceReference } from '../../types';
-import { highlightCodeTokens, safeMarkdownUrl } from '../../utils/markdown';
+import { highlightCodeTokens, normalizeMarkdownSpacing, safeMarkdownUrl } from '../../utils/markdown';
 import { Icon } from './Icon';
 
 interface MarkdownRendererProps {
@@ -89,7 +89,7 @@ const CodeBlockWithCopy: React.FC<{ lang: string; code: string }> = ({ lang, cod
 };
 
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, webSources = [], sourceLinksOnly = false }) => {
-  const normalized = String(content ?? '').replace(/\r\n/g, '\n');
+  const normalized = normalizeMarkdownSpacing(content);
   const citationByIndex = new Map<number, MentorSourceReference>();
   for (const src of webSources) {
     if (typeof src.citation_index === 'number' && src.url) {

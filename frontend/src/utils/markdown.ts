@@ -9,6 +9,27 @@ export function safeMarkdownUrl(rawUrl: string): string {
   return '';
 }
 
+const INVISIBLE_ONLY_LINE = /^(?:[\s\u00a0\u200b-\u200d\u2060\ufeff]|&nbsp;|<br\s*\/?>)*$/i;
+const FENCE_LINE = /^\s*(```|~~~)/;
+
+// Streamed replies can contain runs of blank or invisible-only lines that react-markdown turns into empty paragraphs.
+export function normalizeMarkdownSpacing(raw: string): string {
+  const lines = String(raw ?? '').replace(/\r\n?/g, '\n').split('\n');
+  const out: string[] = [];
+  let inFence = false;
+  for (const line of lines) {
+    if (FENCE_LINE.test(line)) {
+      inFence = !inFence;
+      out.push(line);
+    } else if (!inFence && INVISIBLE_ONLY_LINE.test(line)) {
+      if (out.length > 0 && out[out.length - 1] !== '') out.push('');
+    } else {
+      out.push(line);
+    }
+  }
+  return out.join('\n').trim();
+}
+
 const KEYWORD_REGEX =
   /(\/\/[^\n]*|#[^\n]*|--[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:def|class|return|import|from|if|elif|else|for|while|try|except|finally|with|as|pass|break|continue|lambda|yield|async|await|True|False|None|SELECT|FROM|WHERE|JOIN|LEFT|RIGHT|INNER|OUTER|ON|GROUP|BY|ORDER|HAVING|LIMIT|INSERT|UPDATE|DELETE|CREATE|TABLE|AS|AND|OR|NOT|NULL|DISTINCT|COUNT|AVG|SUM|MIN|MAX|const|let|var|function|export|default|interface|type|public|private|protected|static|void|int|double|float|boolean|char|String|new|this|super)\b|\b\d+(?:\.\d+)?\b)/g;
 

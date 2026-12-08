@@ -66,6 +66,25 @@ from app.schemas.mentor import MAX_MESSAGE_LENGTH, CareerPlanSuggestedTask
 
 log = get_logger("placement.mentor.pipeline")
 
+_INVISIBLE_ONLY_LINE = re.compile(r"^(?:[\s\u00a0\u200b-\u200d\u2060\ufeff]|&nbsp;|<br\s*/?>)*$", re.I)
+_FENCE_LINE = re.compile(r"^\s*(```|~~~)")
+
+
+def normalize_reply_spacing(text: str) -> str:
+    """Collapse runs of blank (or invisible-only) lines into a single paragraph break outside code fences."""
+    lines = str(text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    out: list[str] = []
+    in_fence = False
+    for line in lines:
+        if _FENCE_LINE.match(line):
+            in_fence = not in_fence
+        elif not in_fence and _INVISIBLE_ONLY_LINE.match(line):
+            if out and out[-1] == "":
+                continue
+            line = ""
+        out.append(line)
+    return "\n".join(out).strip()
+
 
 def retrieval_query(message: str, turns: list[ChatTurn]) -> str:
     """Expand references only for follow-ups; never forward old turns to web search."""
@@ -498,7 +517,7 @@ class MentorPipeline:
         fallback_reason: str | None,
         t0: float,
     ) -> MentorPipelineResult:
-        cleaned_reply = str(reply_text or "").strip()
+        cleaned_reply = normalize_reply_spacing(reply_text)
         if self._generation_budget is not None:
             cleaned_reply = RetrievedReferences(web_result.sources).check(cleaned_reply)
         if not cleaned_reply:
