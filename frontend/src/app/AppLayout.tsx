@@ -123,7 +123,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
               </p>
               <div className="site-footer__links">
                 <a
-                  id="ghLink" href="https://github.com/Manassahu01/Student_placement_Prediction_app"
+                  id="ghLink" href="https://github.com/Manassahu01/career-bhaiya-ai-mentor"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

@@ -38,6 +38,7 @@ def all_urls():
 def test_every_link_is_the_real_repository_the_intended_render_url_or_a_known_external_host():
     allowed_prefixes = (
         GITHUB,
+        "https://career-bhaiya-ai-mentor.vercel.app",
         "https://github.com/Manassahu01/career-bhaiya-ai-mentor",
         RENDER.rstrip("/"),
         "http://127.0.0.1",

@@ -21,7 +21,7 @@ const FIXTURES = {
 
 const fx = <K extends keyof typeof FIXTURES>(name: K) => FIXTURES[name];
 
-const GITHUB = 'https://github.com/Manassahu01/Student_placement_Prediction_app';
+const GITHUB = 'https://github.com/Manassahu01/career-bhaiya-ai-mentor';
 
 type MockRoute =
   | { status: number; body?: unknown; raw?: string; reject?: Error }
