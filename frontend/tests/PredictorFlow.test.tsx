@@ -21,7 +21,6 @@ const FIXTURES = {
 
 const fx = <K extends keyof typeof FIXTURES>(name: K) => FIXTURES[name];
 
-const GITHUB = 'https://github.com/Manassahu01/career-bhaiya-ai-mentor';
 
 type MockRoute =
   | { status: number; body?: unknown; raw?: string; reject?: Error }
@@ -283,16 +282,11 @@ describe('Placement Simulator UI Flows', () => {
     expect(container.querySelector<HTMLInputElement>('input[name="branch"]:checked')?.value).toBe('CSE');
   });
 
-  it('preserves real repository links and accessibility essentials', async () => {
+  it('preserves accessibility essentials', async () => {
     installMockFetch(healthy({ '/predict': ok(fx('predict_full')) }));
     const { container } = render(<App />);
 
     await waitFor(() => expect(normText(container.querySelector('#statusText'))).toBe('Model online'));
-    expect(container.querySelector<HTMLAnchorElement>('#ghLink')?.href).toBe(GITHUB);
-    expect([...container.querySelectorAll<HTMLAnchorElement>('#credit a')].map(a => a.href)).toEqual([
-      GITHUB,
-      new URL("/docs",window.location.href).href,
-    ]);
     expect([...container.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]')].every(a => /noopener/.test(a.rel))).toBe(true);
     container.querySelectorAll<HTMLInputElement>('input[type="number"]').forEach(input => {
       expect(container.querySelector(`label[for="${input.id}"]`)).not.toBeNull();

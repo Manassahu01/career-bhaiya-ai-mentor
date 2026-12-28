@@ -216,12 +216,6 @@
   max-width: 44rem;
 }
 
-.site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2) var(--s-5);
-}
-
 /* ---------------------------------------------------------------- explore */
 
 .door {

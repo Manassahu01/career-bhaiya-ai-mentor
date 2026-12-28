@@ -121,22 +121,6 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
               <p className="site-footer__text">
                 <strong>Career Bhaiya</strong> · Learn. Build. Become.
               </p>
-              <div className="site-footer__links">
-                <a
-                  id="ghLink" href="https://github.com/Manassahu01/career-bhaiya-ai-mentor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Source Repository
-                </a>
-                <a
-                  href="/docs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  API documentation
-                </a>
-              </div>
             </footer>
           </main>
         </div>
